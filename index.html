@@ -442,6 +442,57 @@ img.spr{border:0;box-shadow:0 -3px 0 0 var(--o),0 3px 0 0 var(--o),-3px 0 0 0 va
 .oltodo .ctl button{width:38px;height:38px;font-size:18px}.oltodo .ctl b small{font-size:11px;margin-left:1px}
 @media(max-width:760px){.olgrid{grid-template-columns:1fr}.olviews{display:none}.olcal{order:2}.olpane{order:1}}
 </style>
+<style>
+.phwrap{display:flex;gap:18px;align-items:flex-start;justify-content:center;flex-wrap:wrap;padding:6px}
+.phone{width:min(360px,100%);background:#111317;color:#e8eaf0;border-radius:34px;padding:10px 10px 6px;box-shadow:0 0 0 4px #2a2c33,0 0 0 7px #0a0a0c,8px 12px 0 7px rgba(33,29,69,.35);font-family:Nunito,system-ui,sans-serif;display:flex;flex-direction:column;max-height:min(720px,86vh)}
+.ph-sb{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 8px;font-weight:700;font-size:14px}.ph-sb::before{content:"";position:absolute}
+.ph-ic{letter-spacing:2px;font-size:12px}
+.ph-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 6px 10px}
+.ph-tiles span{background:#2a2d35;border-radius:20px;padding:12px 14px;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden}.ph-tiles span.on{background:#c6e6fb;color:#0d2233}
+.ph-list{background:#1b1d22;border-radius:24px;padding:6px;display:flex;flex-direction:column;gap:3px;overflow:auto}
+.ph-n{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;background:#262931;border-radius:18px;padding:12px;color:inherit;text-align:left;font:inherit;border:0;width:100%}
+button.ph-n{cursor:pointer;box-shadow:0 0 0 3px #43dde3;animation:phpulse 1.6s infinite}
+@keyframes phpulse{50%{box-shadow:0 0 0 3px #a6f4ef}}
+@media(prefers-reduced-motion:reduce){button.ph-n{animation:none}}
+.ph-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px Nunito,sans-serif;color:#fff;position:relative}
+.ph-av i{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:12px;background:#1b1d22;border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
+.ph-av.sm{width:34px;height:34px;font-size:14px}
+.ph-nt{min-width:0;font-size:14px;line-height:1.35}.ph-nt b{font-size:15px}.ph-nt small{color:#9aa0ad}.ph-nt span{display:block;color:#c4c8d2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ph-chev{color:#9aa0ad}.ph-chev em{font-style:normal;background:#e3d4ff;color:#2a1d4a;border-radius:12px;padding:2px 9px;font-weight:800;font-size:13px}
+.ph-hint,.ph-empty{text-align:center;color:#9aa0ad;font-size:13px;margin:10px 6px}
+.ph-foot{display:flex;justify-content:space-between;padding:10px 6px}.ph-foot span,.ph-clear{background:#262931;color:#e8eaf0;border:0;border-radius:18px;padding:9px 16px;font:700 14px Nunito,sans-serif}.ph-clear{cursor:pointer;box-shadow:0 0 0 2px #43dde3}
+.ph-head{display:flex;align-items:center;gap:10px;background:#1f2c33;margin:0 -10px;padding:8px 14px}
+.ph-hn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.ph-hn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph-hn small{color:#9aa0ad;font-size:12px}.ph-hic{letter-spacing:4px;font-size:13px}
+.ph-thread{flex:1;overflow:auto;background:#0b141a radial-gradient(#13212a 1px,transparent 1px) 0 0/14px 14px;margin:0 -10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.ph-day{align-self:center;background:#1f2c33;color:#9aa0ad;font-size:12px;padding:3px 10px;border-radius:8px}
+.ph-note{align-self:center;background:#1c2a24;color:#f1d27a;font-size:12.5px;line-height:1.4;padding:7px 10px;border-radius:8px;text-align:center;max-width:94%}
+.ph-note.res{color:#cfe9ff;background:#1a2433}
+.ph-b{max-width:84%;padding:7px 10px 4px;border-radius:10px;font-size:14.5px;line-height:1.4;position:relative}
+.ph-b small{display:block;text-align:right;font-size:11px;color:#9aa0ad;margin-top:2px}
+.ph-b.in{background:#202c33;align-self:flex-start;border-top-left-radius:2px}
+.ph-b.out{background:#005c4b;align-self:flex-end;border-top-right-radius:2px}.ph-b.out small{color:#a6d8cc}.ph-tick{color:#53bdeb;letter-spacing:-3px}
+.ph-from{display:block;font-size:13px;margin-bottom:1px}
+.ph-replies{background:#111b21;margin:0 -10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;max-height:44%;overflow:auto}
+.ph-rl{font-size:12px;color:#9aa0ad;font-weight:700}
+.ph-r{background:#005c4b;color:#e9fff8;border:0;border-radius:14px;padding:10px 12px;text-align:left;font:600 14px/1.35 Nunito,sans-serif;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.ph-r:hover,.ph-r:focus-visible{background:#00745f;outline:2px solid #53bdeb}
+.ph-input{display:flex;align-items:center;gap:8px;padding:8px 2px 4px;color:#9aa0ad}.ph-field{flex:1;background:#202c33;border-radius:20px;padding:9px 14px}.ph-mic{background:#00a884;color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.ph-nav{display:flex;justify-content:space-around;color:#9aa0ad;padding:8px 0 2px;font-style:normal}.ph-nav i{font-style:normal}
+.ph-after{flex:1 1 280px;max-width:420px;margin:4px}
+#sheet:has(.phwrap){width:min(860px,100%);max-height:94vh}
+</style>
+<style>
+.pi-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.pi-big{position:relative;flex:0 0 auto;width:min(260px,100%);aspect-ratio:1;background:var(--pc);color:#211d45;padding:30px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-2deg);box-shadow:6px 9px 0 rgba(33,29,69,.28),inset 0 -14px 18px -12px rgba(0,0,0,.18)}
+.pi-big p{margin:0;font:700 21px/1.3 "Pixelify Sans",monospace}
+.pi-big small{font:600 12px Nunito,sans-serif;opacity:.7}
+.pi-tape{position:absolute;top:-10px;left:50%;width:76px;height:22px;transform:translateX(-50%) rotate(3deg);background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(33,29,69,.12)}
+.pi-side{flex:1 1 240px}
+.pi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin:12px 0}
+.pi-sm{position:relative;background:var(--pc);color:#211d45;padding:16px 14px 14px;min-height:120px;transform:rotate(var(--r));box-shadow:4px 6px 0 rgba(33,29,69,.25)}
+.pi-sm p{margin:0;font:700 15px/1.35 "Pixelify Sans",monospace}
+.pi-x{position:absolute;top:4px;right:4px;border:0;background:rgba(33,29,69,.12);color:#211d45;width:26px;height:26px;cursor:pointer;font-weight:800}
+</style>
 <script>
 {
 const KEY='survive-internship-please-v2';
@@ -1006,6 +1057,7 @@ const NPCX={
  in:{st:'Gorpcore hustler',p:'Posts every small win on LinkedIn. Means well, mostly. Easily tempted by shortcuts.',av:A({skin:2,hair:'Curtain bangs',hc:'Dark brown',top:'Dri-fit sports tee',tc:'Navy',out:'Windbreaker',oc:'Orange',bot:'Cargo pants',bc:'Khaki',sh:'Foam clogs',scol:'Green',bag:'Chest belt bag',bgc:'Black',ch:'Carabiner',jew:'Smartwatch'})},
  wh:{st:'Soft coquette',p:'Lives for a good pun and a better kopi. Will quietly rewrite your headline and make it ten times better.',av:A({skin:1,hair:'Hime cut',hc:'Soft black',hacc:'Big bow',fd:'Rosy blush',top:'Puff-sleeve blouse',tc:'White',out:'Cropped cardigan',oc:'Pink',bot:'Pleated skirt',bc:'Charcoal',sh:'Mary Janes',scol:'Black',bag:'Canvas tote',bgc:'Cream',ch:'Mini kopi cup'})},
  dr:{st:'Retro sports nostalgia',p:'Does his best work after 11pm. Wants to add “a little bounce” to everything, including spreadsheets.',av:A({skin:15,hair:'Mullet',hc:'Brown',eye:'Sports wraparound',top:'Football jersey',tc:'Blue',bot:'Jorts',bc:'Blue',sh:'Skate shoes',scol:'Black',jew:'Gold chain',bag:'Messenger bag',bgc:'Forest',ch:'Fuzzy dice'})},
+ bz:{st:'Festival streetwear',p:'The most fun person in the office and the reason nothing gets done by 3pm. Bubble tea runs, TikToks, “just send lah”. Never means harm, always means “later”.',av:A({skin:7,hair:'Curtain bangs',hc:'Caramel',eye:'Pink tint',top:'Oversized boxy tee',tc:'Orange',pr:'Sparkles',pc:'Yellow',bot:'Jorts',bc:'Khaki',sh:'Foam clogs',scol:'Lime',bag:'Sling bag',bgc:'Teal',ch:'Plush monster',jew:'Ear cuff'})},
  ro:{st:'Elegant auntie',p:'The real boss of the office. Knows where everything is, who took the stapler, and when claims are due.',av:A({skin:11,head:'Tudung',hc:'Lilac',eye:'Half-rim',top:'Long tunic',tc:'Teal',pr:'Floral',pc:'Pink',bot:'Maxi skirt',bc:'Teal',sh:'Ballet flats',scol:'Cream',jew:'Staff lanyard',bag:'Tingkat tiffin carrier',bgc:'Teal'})}
 };
 const CLIAV={
@@ -1036,7 +1088,7 @@ function fitResult(ctx,a){
 }
 /* decision verdicts for the end-of-internship report */
 function cval(c,quest){let fx=c.fx;if(typeof fx==='function')fx=fx(S).fx;fx=fx||{};const sum=o=>o?Object.values(o).reduce((a,b)=>a+b,0):0;
- let v=(fx.r||0)*2+sum(fx.rel)+sum(fx.cl)+(fx.mp||0)*.5+(fx.hp||0)*.3+(fx.k||0)-(fx.task?fx.task[2]*1.5:0)-(fx.later?8:0)-(fx.debt?6:0);
+ let v=(fx.r||0)*2+sum(fx.rel)+sum(fx.cl)+(fx.mp||0)*.5+(fx.hp||0)*.3+(fx.k||0)-(fx.task?fx.task[2]*1.5:0)-(fx.later?8:0)-(fx.debt?6:0)-(fx.prog||0)*2.5;
  if(quest)v+=c.res==='win'?12:c.res==='fail'?-15:0;if(c.g)v+=6;return v}
 function stressHit(q,v){
  if(v==='poor'){S.poorRun=(S.poorRun||0)+1;const k=Math.min(3,S.poorRun);apply({hp:-(4+5*k),mp:-(8+7*k)});q.stress=k;S.stressHits=(S.stressHits||0)+1}
@@ -1065,6 +1117,7 @@ function habits(){
 
 NPC.wh={n:'Wen Hui Tan',t:['Copywriter','Content Writer'],k:'The Pun Machine',q:'“Let me workshop that line.”'};
 NPC.dr={n:'Darius Lim',t:['Motion Designer','Video Producer'],k:'The Night Owl',q:'“Can add a little bounce?”'};
+NPC.bz={n:'Benny Goh',t:['Account Executive','Events Executive'],k:'The Chronic Distracter',q:'“Five minutes only, I promise.”'};
 NPC.ro={n:'Auntie Rosnah',t:['Office Manager','Office Manager'],k:'The Real Boss',q:'“Who took my stapler?”'};
 for(const k in NPCX)Object.assign(NPC[k],NPCX[k]);
 CLI.c1.av=CLIAV.c1[0];CLI.c1.avx=CLIAV.c1[1];CLI.c2.av=CLIAV.c2[0];CLI.c3.av=CLIAV.c3[0];
@@ -1196,6 +1249,26 @@ const EV=[
   {t:'Do his resizing tonight',fx:{task:['Help Jonas with his banners','st',2,1],rel:{in:12},hp:-8},o:'{in} is grateful. His LinkedIn post now thanks “the amazing team”. Your tomorrow just got heavier.',l:'Helping is good. Doing it silently on top of a full day has a cost.',g:'team'},
   {t:'Say no kindly, and show him batch export in 10 minutes',fx:{rel:{in:6},k:1},o:'He finishes in half the time and writes a LinkedIn post about “working smarter”.',l:'Teaching a shortcut can help more than doing the work for someone.',g:'bound'},
   {t:'Leave him on read',fx:{rel:{in:-12}},o:'Next morning {in} is cold. His LinkedIn post is about “toxic teammates”.',l:'Even a quick “can’t tonight, sorry” keeps a relationship intact.'}]},
+ {id:'o_bz_bbt',c:'office',w:'bz',if:hasBz,ti:'Bubble tea o’clock',tx:'3pm. Something is due today. {bz} appears at your desk: “Five minutes only, I promise. The new brown sugar place got 1-for-1!”',ch:[
+  {t:'Go. It’s only five minutes.',fx:{rel:{bz:5},mp:3,prog:3},o:'It is 50 minutes. The queue is long, and {bz} wanted to “just check out” the sneaker shop next door.',l:'A “quick” break with a chronic distracter rarely is. Check your deadline before you say yes.'},
+  {t:'“Tapao one for me? I’ll come along on Friday.”',fx:{rel:{bz:3},mp:3},g:'bound',o:'He brings back a brown sugar boba, 0% sugar. “Your loss, but ok.” Friday is now a date.',l:'You can say yes to the person and no to the timing.'},
+  {t:'“Can you not? Some of us actually work.”',fx:{rel:{bz:-10},mp:-4},o:'He backs off. The pantry is weirdly quiet around you for days.',l:'Boundaries land better when they’re kind.'}]},
+ {id:'o_bz_skip',c:'office',w:'bz',if:hasBz,ti:'“Let’s skip this one”',tx:'{bz}: “The 4pm alignment is just reading slides lah. Let’s skip and say we’re deep in a render.”',ch:[
+  {t:'Skip with him. Say you’re rendering.',fx:{rel:{bz:6},r:-5,mp:3},o:'{cd} noticed the two empty chairs, and that you don’t render anything in your role.',l:'Small excuses add up. People remember who is reliably in the room.'},
+  {t:'Go, take notes, and send {bz} a three-line summary',fx:{r:3,k:1,rel:{bz:3}},g:'team',o:'You catch a deadline change nobody else noticed. {bz} owes you one, and knows it.',l:'Showing up to the boring meetings is where you hear things first.'},
+  {t:'Go yourself, and tell {cd} that {bz} is skiving',fx:{rel:{bz:-12},r:-1},o:'{cd} shrugs. {bz} finds out by 5pm. Office trust takes a hit.',l:'Talk to the person before you escalate. Nobody likes a snitch over small stuff.'}]},
+ {id:'o_bz_ship',c:'office',w:'bz',if:hasBz,ti:'“Just send lah”',tx:'Your file has a wonky grid and a typo in the client’s name. {bz}: “Client won’t notice one. Just send, come watch the match at the bar!”',ch:[
+  {t:'Send it as it is and go',fx:{rel:{bz:6},mp:5,cl:{c1:-10},r:-5},o:'{c1} noticed. The typo was in his own name.',l:'“Good enough” has a floor: names, numbers and logos must be right.'},
+  {t:'Fix the typo and the grid first, then join him',fx:{rel:{bz:3},mp:3,hp:-2},g:'craft',o:'Fifteen minutes later you’re at the bar for the second half. Clean file, good night.',l:'Fix what matters most, then switch off properly.'},
+  {t:'Stay till 10pm polishing every pixel',fx:{hp:-12,mp:-6,rel:{bz:-2}},o:'Pixel perfect. You missed the match and dinner. The client won’t see most of it.',l:'Knowing when to stop polishing is a professional skill too.'}]},
+ {id:'o_bz_scroll',c:'office',w:'bz',if:hasBz,ti:'Just one more video',tx:'10am. {bz} sends you a TikTok. Then another. Then six more. “Bro this one SO relatable for designers 😭”',ch:[
+  {t:'Watch them all and send some back',fx:{rel:{bz:7},mp:4,prog:3},o:'Forty minutes later you resurface. The algorithm wins again.',l:'Little distractions cost more than they feel, because getting back into focus takes time.'},
+  {t:'React 😂, mute the chat till lunch, then watch the best three together',fx:{rel:{bz:3},mp:3},g:'bound',o:'At lunch you laugh till you cry. The morning’s work is done.',l:'Batch distractions into breaks. You keep the friendship and the focus.'},
+  {t:'Leave him on read for the whole day',fx:{rel:{bz:-7}},o:'He sends a sad hamster sticker at 6pm. You feel slightly bad.',l:'A quick “busy now, later!” costs two seconds and keeps things warm.'}]},
+ {id:'o_bz_cover',c:'office',w:'bz',if:hasBz,ti:'“Cover for me, can?”',tx:'{bz}: “Uniqlo sale till 3pm. If {cd} asks, say I’m at the printer’s. Steady?”',ch:[
+  {t:'“Steady.” Cover for him.',fx:{rel:{bz:6},r:-6,mp:-4},o:'{cd} calls the printer directly. Very awkward for both of you.',l:'Lying for someone puts your reputation on the line for their errand.'},
+  {t:'“I won’t lie for you, but I won’t bring it up either.”',fx:{rel:{bz:-1},r:1},g:'bound',o:'He grumbles, then tells {cd} he’s “taking a long lunch”. Honest-ish. Your name stays clean.',l:'You can be a good friend without being someone’s alibi.'},
+  {t:'Tell {cd} where he really went',fx:{rel:{bz:-12},r:-1},o:'{cd} didn’t ask. Now everyone knows you told.',l:'If you’re not asked and nobody is harmed, you don’t have to volunteer it.'}]},
  {id:'o_lunch',c:'office',w:'so',ti:'Birthday lunch on deadline day',tx:'It’s {so}’s birthday. The team is going to the viral new café. The queue is 45 minutes. You have something due tomorrow.',ch:[
   {t:'Go, but say upfront you need to be back by 1.30pm',fx:{rel:{so:6,in:4,am:4},mp:8,prog:1},o:'You sing badly, eat a very aesthetic croissant and slip back on time. Nobody minds.',l:'Showing up matters, and so does saying your limits out loud.',g:'team'},
   {t:'Skip it and tapao chicken rice to your desk',fx:{rel:{so:-4},mp:-4},o:'You finish early, but you miss every inside joke for a week.',l:'Relationships are built in small moments. Skip some, not all.'},
@@ -1411,7 +1484,7 @@ const EVE=[
 ];
 /* ================= STATE ================= */
 let S=null,menu=0,restartArm=0,lectOpen=0,lectErr=0;
-function fresh(){return{phase:'create',name:'',look:{...ADEF},sig:null,tab:0,hab:{},jobs:{},r:0,hp:100,mp:100,lives:3,rep:50,k:30,money:500,rel:{cd:50,am:50,sg:50,sr:50,so:50,it:50,in:50,wh:50,dr:50,ro:50},cl:{c1:60,c2:60,c3:60},tasks:[],tid:0,alloc:{},queue:[],used:[],pending:[],flags:{},log:[],burns:0,done:0,missed:0,sick:0,debt:0,outfit:'smartcas',minHp:100,minMp:100,quest:null,qlog:[],day:null,sheetQ:[]}}
+function fresh(){return{phase:'create',name:'',look:{...ADEF},sig:null,tab:0,hab:{},jobs:{},r:0,hp:100,mp:100,lives:3,rep:50,k:30,money:500,notes:[],piRead:[],rel:{cd:50,am:50,sg:50,sr:50,so:50,it:50,in:50,wh:50,dr:50,ro:50,bz:50},cl:{c1:60,c2:60,c3:60},tasks:[],tid:0,alloc:{},queue:[],used:[],pending:[],flags:{},log:[],burns:0,done:0,missed:0,sick:0,debt:0,outfit:'smartcas',minHp:100,minMp:100,quest:null,qlog:[],day:null,sheetQ:[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const t=localStorage.getItem(KEY);return t?JSON.parse(t):null}catch(e){return null}}
 const D=()=>S.co&&S.co.des?0:1;
@@ -1423,7 +1496,7 @@ function nm(id){
  return id;
 }
 const first=n=>n.startsWith('Mrs ')||n.startsWith('Mr ')||n.startsWith('Uncle ')?n.split(' ').slice(0,2).join(' '):n.split(' ')[0];
-function T(s){return esc(s).replace(/\{(cd|am|sg|sr|so|it|in|c1|c2|c3)\}/g,(m,k)=>esc(first(nm(k)))).replace(/\{name\}/g,esc(S.name)).replace(/\{co\}/g,esc(S.co?S.co.n:''))}
+function T(s){return esc(s).replace(/\{(cd|am|sg|sr|so|it|in|bz|wh|dr|ro|c1|c2|c3)\}/g,(m,k)=>esc(first(nm(k)))).replace(/\{name\}/g,esc(S.name)).replace(/\{co\}/g,esc(S.co?S.co.n:''))}
 function look(id){
  if(id==='me')return[S.look,null];
  if(id==='cd')return[S.co.boss.av,null];
@@ -2042,14 +2115,15 @@ const LINES={
  in:['Humbled to announce I finished my kopi.','Agree? Comment below.','Grind now, lepak later.','Networking is my cardio.'],
  wh:['That headline needs a better pun. Leave it with me.','Kopi first. Words later.','Who wrote “leverage” in this deck? Not me.','Brevity is the soul of wit. And of copy.'],
  dr:['Render at 97%. Don’t breathe.','Sleep is a codec I haven’t installed.','Can we add a little bounce?','I peak creatively at 1am.'],
+ bz:['Five minutes only, I promise. Bubble tea?','Bro, have you seen this TikTok? Ok one more.','Just send lah, client won’t notice.','Deadline is a social construct. Kidding. Mostly.','Lunch at 11.30? Beat the crowd mah.','Wah you so hardworking. Come, take a break.'],
  ro:['Who took my stapler?','Pantry is not your storeroom ah.','Claims by the 25th. Not 26th. Not “tomorrow”.','Got kueh in the pantry. Take one, not five.']
 };
-const NIDS=['cd','am','sg','sr','so','it','in','wh','dr','ro'];
+const NIDS=['cd','am','sg','sr','so','it','in','wh','dr','ro','bz'];
 
 /* ================= OFFICE (walkable) ================= */
 const OW=320,OH=180;
 const OS={x:168,y:166,dir:1,step:0,moving:0,keys:{},tx:null,ty:null,auto:null,stuck:0,last:0,quip:null,quipT:0,nextQuip:2,npc:{},bg:null,bgKey:''};
-function resetOS(){if(!S||!S.co)return;ensureLayout();OS.x=168;OS.y=166;OS.tx=OS.ty=OS.auto=OS.path=null;OS.keys={};NIDS.forEach(id=>{const[h,v]=HOMES[id];OS.npc[id]={x:h,y:v,tx:h,ty:v,wait:Math.random()*3,dir:1,step:0}})}
+function resetOS(){if(!S||!S.co)return;ensureLayout();if(S.rel&&S.rel.bz==null)S.rel.bz=50;OS.x=168;OS.y=166;OS.tx=OS.ty=OS.auto=OS.path=null;OS.keys={};NIDS.forEach(id=>{const[h,v]=HOMES[id];OS.npc[id]={x:h,y:v,tx:h,ty:v,wait:Math.random()*3,dir:1,step:0}})}
 resetOS();
 const hit=(x,y,r)=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
 function blocked(x,y,self,stat){
@@ -2084,6 +2158,7 @@ function marks(){
 function spots(){
  const a=NIDS.map(id=>({id,x:OS.npc[id].x,y:OS.npc[id].y,label:'Talk to '+first(nm(id)),r:30}));
  for(const k in SPOTS){const[x,y,l]=SPOTS[k];a.push({id:k,x,y,label:{desk:SPOTS.desk[2]==='Your desk'?'Use your desk':'Use '+SPOTS.desk[2].toLowerCase(),meet:SPOTS.meet[2]==='Meeting room'?'Enter the meeting room':'Go to the '+SPOTS.meet[2].toLowerCase(),pantry:'Make a kopi',board:'Side quest board',door:'Go home',vend:'Buy a snack'}[k],r:k==='desk'?28:k==='board'?30:22})}
+ if(S.day)postits().forEach((p,i)=>a.push({id:'pi'+i,x:p.x,y:60,label:'Read the Post-it',r:20}));
  return a;
 }
 function nearest(){let best=null,bd=1e9;for(const s of spots()){const dd=Math.hypot(s.x-OS.x,s.y-OS.y)-(s.id==='desk'?8:0);if(dd<s.r&&dd<bd){bd=dd;best=s}}return best}
@@ -2119,7 +2194,7 @@ function buildLayout(id){
  const runner=(c1,c2)=>bg(()=>{R(156,132,24,48,c1);R(158,134,20,46,c2)});
  const shelf=x=>bg(()=>{B(x,6,22,42,'#e9cf98');R(x+2,9,18,10,'#7a5232');R(x+2,21,18,10,'#7a5232');['#c8233a','#2b3a67','#4caf6a','#ffd45c','#2b3a67','#b89cff','#c8233a'].forEach((c,i)=>{R(x+3+i*2,10+(i%3),2,9-(i%3),c);R(x+3+((i*3)%14),22+(i%2),2,9-(i%2),['#4c8dff','#e0393e','#2fb3a1','#7a3cff'][i%4])});R(x+2,33,8,13,'#d8b97a');R(x+12,33,8,13,'#d8b97a')});
  const win=(x,view)=>bg(()=>{B(x,6,26,24,'#9fdcff');if(view==='city'){cx.save();cx.beginPath();cx.rect(x+1,7,24,22);cx.clip();cx.translate(x-17,-62);skyline(92,'#8aa0d4','#a8bbe6');cx.restore()}else if(view==='hdb'){hdb(x+3,14,9,15,'#e0757a');hdb(x+14,10,9,19,'#4c8dff')}else{R(x+1,7,24,22,'#ffffff');for(let y=8;y<29;y+=2)R(x+2,y,22,1,'#3fc1b0')}R(x+12,6,2,24,'#fff')});
- const tv=(x)=>bg(()=>{B(x,8,40,24,'#24242c');R(x+2,10,36,20,'#2fb3a1');R(x+6,14,20,3,'#fff');R(x+6,20,14,2,'#fff');R(x+6,24,22,2,'#ffd45c')});
+ const tv=(x)=>bg(()=>drawSign(x));
  const lift=()=>bg(()=>{B(156,10,26,38,'#b5683a');R(158,12,22,34,'#c47a46');B(162,16,14,10,'#d9a070');R(177,30,2,2,'#e8c547')});
  const clock=x=>bg(()=>{B(x,12,8,8,'#fff');R(x+3,14,1,3,'#e0393e');R(x+3,16,3,1,'#e0393e')});
  const plant=(x,y,s=1,o=1)=>{add(y,()=>{B(x-6,y-10,12,10,'#8b4a2b');R(x-5,y-9,10,2,'#a85f38');for(let i=0;i<7;i++){const a=i/6*Math.PI;const lx=Math.round(x+Math.cos(a)*7*s),ly=Math.round(y-12-Math.sin(a)*9*s);R(Math.min(x,lx),Math.min(y-12,ly),Math.abs(lx-x)+2,2,i%2?'#3a9a5b':'#4fbf74');R(lx-1,ly-1,3,3,i%2?'#2f8550':'#46b06a')}R(x-1,y-26*s,2,14*s,'#2f8550')});if(o)ob([x-7,y-10,14,10])};
@@ -2158,7 +2233,7 @@ function buildLayout(id){
    bin(143,84);bin(193,84);plant(240,62);plant(10,176);plant(312,176);plant(136,176,.8);home('am',226,150);home('sg',34,138);home('wh',28,124);L.wander.wh=6;
    },
   kopi(){wall('#d27c5c','#b9654a','brick');floor('wood','#d9965a','#b8743f');common();win(98,'louvre');win(196,'louvre');
-   bg(()=>{B(224,8,20,26,'#24242c');R(226,10,16,22,'#ffd45c');R(229,14,10,10,'#e0393e');R(280,8,30,20,'#f7f7f2');R(283,11,24,3,'#24242c');R(283,17,18,2,'#e0393e');R(283,22,20,2,'#24242c')});
+   bg(()=>{B(224,8,20,26,'#24242c');R(226,10,16,22,'#ffd45c');R(229,14,10,10,'#e0393e');drawSign(280)});
    add(104,()=>{B(104,82,128,22,'#a8693a');R(106,84,124,2,'#c98a52');for(let x=110;x<230;x+=6)R(x,88,1,14,'#96592e');[[120,86],[160,85],[200,87]].forEach(([x,y])=>{B(x,y,16,10,'#c9ced8');R(x+2,y+2,12,6,'#24324a')});B(140,94,10,7,'#f7f7f2');B(182,93,6,6,'#e0393e');R(214,90,8,10,'#ffd45c')});
    ob([104,82,128,22]);home('sr',124,81);home('dr',168,81);home('in',212,81);home('it',200,110);
    L.spots.desk=[140,110,'Your seat',[104,72,128,40],[140,72]];chair(140,100,'#8b5a34');
@@ -2179,7 +2254,7 @@ function buildLayout(id){
    [[30,158,'#ff4fa0'],[58,162,'#ffd45c']].forEach(([x,y,c])=>add(y+6,()=>{B(x-8,y-4,16,12,c);R(x-6,y-2,12,4,lt(c,.25))}));ob([22,154,44,14]);
    home('wh',80,152);home('am',226,150);home('sg',88,110);reception(110,156,'#24242c','#15151c');
    plant(240,62);plant(312,176);plant(136,176,.8)},
-  moon(){wall('#9aa3b5','#7d8496','metal');floor('concrete','#9b9ea8','#8c8f99');common();
+  moon(){wall('#9aa3b5','#7d8496','metal');floor('concrete','#9b9ea8','#8c8f99');common();bg(()=>drawSign(280));
    bg(()=>{B(98,6,44,40,'#7d8496');for(let y=8;y<46;y+=3)R(100,y,40,1,'#9aa3b5');B(194,8,50,36,'#5a5f73');for(let y=18;y<44;y+=12)R(196,y,46,2,'#c9a227');[[198,10,'#ff5d73'],[210,12,'#4c8dff'],[224,10,'#ffd45c'],[204,22,'#2fb3a1'],[220,24,'#b89cff'],[232,30,'#ff9a3c']].forEach(([x,y,c])=>B(x,y,8,6,c));
     for(let x=0;x<320;x+=8){R(x,130,4,2,'#ffd45c');R(x+4,130,4,2,'#24242c')}});
    desk(118,66,'sr','trestle');desk(168,66,'me','trestle');desk(218,66,'in','trestle');desk(112,114,'it','trestle');desk(214,114,'dr','trestle');
@@ -2227,13 +2302,40 @@ function buildLayout(id){
  if(!L.spots.meet)L.spots.meet=[272,130,'Meeting room',[254,78,62,60],[286,72]];
  return L;
 }
-function ensureLayout(){const id=S.co?S.co.id:'kopi';if(LYT&&LYT.id===id)return;LYT=buildLayout(id);OBST=LYT.obst;HOMES=LYT.homes;SPOTS=LYT.spots;WANDER=LYT.wander;placeVend(LYT);OS.bg=null;OS.bgKey=''}
+function ensureLayout(){const id=S.co?S.co.id:'kopi';if(LYT&&LYT.id===id)return;LYT=buildLayout(id);OBST=LYT.obst;HOMES=LYT.homes;SPOTS=LYT.spots;WANDER=LYT.wander;placeVend(LYT);placeBz(LYT);OS.bg=null;OS.bgKey=''}
 /* ---- vending machine: auto-placed where it keeps every spot and colleague reachable ---- */
 function reachSet(){const G=4,W=80,H=45,seen=new Uint8Array(W*H),q=[];const st=[Math.floor(168/G),Math.floor(170/G)];
  const ok=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&!blocked(i*G+2,j*G+2,null,1);if(!ok(st[0],st[1]))return seen;seen[st[1]*W+st[0]]=1;q.push(st);
  while(q.length){const[i,j]=q.shift();[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const ni=i+a,nj=j+b;if(ok(ni,nj)&&!seen[nj*W+ni]){seen[nj*W+ni]=1;q.push([ni,nj])}})}return seen}
 function canReach(seen,x,y,r){for(let j=0;j<45;j++)for(let i=0;i<80;i++)if(seen[j*80+i]&&Math.hypot(i*4+2-x,j*4+2-y)<r)return true;return false}
 function vendTargets(){const t=[];for(const k in SPOTS)t.push([SPOTS[k][0],SPOTS[k][1],k==='desk'?34:k==='board'?28:20]);for(const k in HOMES)t.push([HOMES[k][0],HOMES[k][1],28]);return t}
+const SIGNC={kopi:['#6b4560','#fff1c2','#ffc15a'],lepak:['#14869a','#ffffff','#ffe28a'],bigbold:['#211d45','#ffe28a','#e2508f'],moon:['#2f2862','#a6f4ef','#f8b2cf'],ahhuat:['#c2336f','#ffe28a','#ffffff'],merlion:['#1d6a63','#ffffff','#a9e8c2'],nova:['#15142e','#78ff9a','#43dde3']};
+function drawSign(x){
+ const co=S&&S.co?S.co:{id:'kopi',n:'Kopi & Kerning'},[bgc,fg,ac]=SIGNC[co.id]||['#211d45','#fff9ea','#ffc15a'];
+ const W=62,H=26,x0=Math.max(252,Math.min(x-12,318-W)),y0=6;
+ cx.fillStyle='rgba(255,240,200,.10)';cx.fillRect(x0-4,y0-3,W+8,H+8);
+ R(x0+4,y0-4,1,4,'#3a3550');R(x0+W-5,y0-4,1,4,'#3a3550');
+ B(x0,y0,W,H,bgc);R(x0+1,y0+1,W-2,1,ac);R(x0+1,y0+H-2,W-2,1,'rgba(0,0,0,.25)');
+ R(x0+4,y0+5,7,7,ac);R(x0+6,y0+7,3,3,bgc);R(x0+5,y0+13,5,1,fg);R(x0+5,y0+15,3,1,fg);
+ const words=co.n.toUpperCase().split(' ');let l1=words[0],l2=words.slice(1).join(' ');
+ if(words.length>2){const k=Math.ceil(words.length/2);l1=words.slice(0,k).join(' ');l2=words.slice(k).join(' ')}
+ const fit=(txt,max,sz)=>{cx.font=`700 ${sz}px "Pixelify Sans",monospace`;while(sz>4&&cx.measureText(txt).width>max){sz-=.5;cx.font=`700 ${sz}px "Pixelify Sans",monospace`}return sz};
+ const tw=W-18,s1=fit(l1,tw,8),s2=l2?fit(l2,tw,7):0;
+ cx.textAlign='left';cx.textBaseline='middle';cx.fillStyle=GR(fg);cx.font=`700 ${s1}px "Pixelify Sans",monospace`;cx.fillText(l1,x0+14,y0+(l2?9:13));
+ if(l2){cx.fillStyle=GR(ac);cx.font=`700 ${s2}px "Pixelify Sans",monospace`;cx.fillText(l2,x0+14,y0+18)}
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof OS!=='undefined'){OS.bg=null;OS.bgKey=''}});
+function hasBz(){try{if(!S.co)return false;ensureLayout();return !!HOMES.bz}catch(e){return false}}
+function placeBz(L){
+ const seen=reachSet(),cands=[[60,98],[96,128],[130,118],[200,128],[232,108],[120,160],[40,142],[150,100],[180,150],[90,100],[210,160],[70,160]];
+ for(const[x,y]of cands){
+  if(blocked(x,y,null,1))continue;
+  if(Object.values(L.homes).some(([hx,hy])=>Math.hypot(hx-x,hy-y)<26))continue;
+  if(Object.values(L.spots).some(sp=>Math.hypot(sp[0]-x,sp[1]-y)<22))continue;
+  if(!canReach(seen,x,y,16))continue;
+  L.homes.bz=[x,y];L.wander.bz=12;return}
+ L.homes.bz=[168,150];L.wander.bz=6;
+}
 function placeVend(L){
  const base=reachSet(),need=vendTargets().filter(([x,y,r])=>canReach(base,x,y,r));
  const ovr=(a,b)=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1];
@@ -2282,6 +2384,7 @@ function drawOfficeFrame(c){
  items.sort((a,b)=>a.y-b.y).forEach(i=>i.d());
  NIDS.forEach(id=>{if(M[id]){const n=OS.npc[id];drawMark(M[id],n.x,n.y-40)}});
  ['desk','meet','board','pantry'].forEach(k=>{if(M[k]&&SPOTS[k]&&SPOTS[k][4])drawMark(M[k],SPOTS[k][4][0],SPOTS[k][4][1])});
+ drawPostits(performance.now()/1000);
  if(OS.tx!=null){R(OS.tx-2,OS.ty,5,1,'#ffd45c');R(OS.tx,OS.ty-2,1,5,'#ffd45c')}
 }
 function officeTick(ts){
@@ -2323,9 +2426,11 @@ function officeTick(ts){
  OS.raf=requestAnimationFrame(officeTick);
 }
 function startOffice(){if(!OS.raf){OS.last=0;OS.raf=requestAnimationFrame(officeTick)}}
+function openPi(k){S.piRead=S.piRead||[];if(!S.piRead.includes(k))S.piRead.push(k);S.sheetQ.push({t:'pi',k});render()}
 function canvasTap(e){
  const cv=e.target.closest('#ocv');if(!cv||S.sheetQ.length)return;
  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*OW,y=(e.clientY-r.top)/r.height*OH;
+ const pi=postits().find(p=>Math.abs(p.x-x)<8&&Math.abs(p.y-y)<8);if(pi){openPi(pi.k);return}
  let tgt=hit(x,y,SPOTS.desk[3])?'desk':null;
  if(!tgt)for(const id of NIDS){const n=OS.npc[id];if(x>n.x-11&&x<n.x+11&&y>n.y-33&&y<n.y+2){tgt=id;break}}
  if(!tgt)for(const k in SPOTS){const[sx,sy]=SPOTS[k],box=SPOTS[k][3]||[sx-8,sy-8,16,16];if(hit(x,y,box)||Math.hypot(sx-x,sy-y)<14){tgt=k;break}}
@@ -2338,7 +2443,7 @@ function canvasTap(e){
 /* ================= DAY LOGIC IN THE OFFICE ================= */
 function targetOf(id){const w=EV.find(e=>e.id===id).w;return CLI[w]?'meet':w==='me'?'phone':w}
 function enterOffice(){
- S.phase='office';LYT=null;S.sheetQ=[];S.alloc={};S.vibe=rnd(['indie','ambient','lofi','jazz','funk','emo','edm','molam','classical','kpop']);
+ S.phase='office';LYT=null;S.sheetQ=[];S.alloc={};S.vibe=rnd(['indie','ambient','lofi','jazz','funk','emo','edm','molam','classical','kpop','soul']);
  S.day={worked:0,todo:pickEvents().map(id=>({id,at:targetOf(id)})),chat:{},kopi:0,offer:null};
  if(S.quest&&S.r>S.quest.due){const q=QD(S.quest.id),b=snap();apply({mp:-6,rel:{[q.giver]:-4}});S.qlog.push({id:q.id,res:'expired',w:S.r});S.log.push({v:'poor',alt:'Finish each step as soon as it unlocks, or don’t take the quest on a heavy week',w:S.r,ti:'Side quest: '+q.n,ch:'Ran out of time',l:'Unfinished commitments cost trust. If you can’t finish, say so early.'});S.sheetQ.push({t:'msg',h:'Side quest expired',p:`You ran out of time on “${q.n}”.`,d:diff(b,snap())});S.quest=null}
  if(S.r>=2&&S.r<=18&&Math.random()<.6){const pool=QUESTS.filter(q=>!S.qlog.some(l=>l.id===q.id)&&!(S.quest&&S.quest.id===q.id));if(pool.length)S.day.offer=rnd(pool).id}
@@ -2354,6 +2459,7 @@ function qStep(){
 const whereName=a=>a==='meet'?'the client call in the meeting room':a==='phone'?'your phone':a==='desk'?'your desk':a==='pantry'?'the pantry':first(nm(a));
 function interact(id){
  if(S.sheetQ.length)return;
+ if(/^pi\d$/.test(id)){const p=postits()[+id.slice(2)];if(p)openPi(p.k);return}
  const d=S.day,ev=d.todo.find(x=>x.at===id),st=qStep(),qs=st&&st.at===id;
  const msg=(h,p)=>S.sheetQ.push({t:'msg',h,p});
  if(NIDS.includes(id)){
@@ -2496,6 +2602,17 @@ const TRACKS={
    if(m){if(drop){tone(t,m+12,d*1.8,'sawtooth',.03,{det:12,echo:1});tone(t,m+12,d*1.8,'sawtooth',.03,{det:-12,echo:1});tone(t,m,d*1.8,'square',.025)}
     else if(!intro)tone(t,m,d*1.8,'triangle',.11,{echo:1,a:.004,r:.08})}
    if(sec===1&&st%64>=56){tone(t,64+(st%8)*2,d*.9,'sawtooth',.015,{a:.002});drum(t,'s',.05+(st%8)*.03)}}},
+ soul:{n:'Office: soul pop',bpm:98,lp:3600,swing:.6,
+  ch:[[36,59,64,67,71],[33,60,64,67,69],[29,60,64,65,69],[31,59,62,65,67]],
+  hook:[76, null, 74, null, 72, null, null, 74, 76, null, null, 79, null, 76, null, null, 72, null, 74, null, 76, null, 77, null, 76, null, 74, null, 72, null, null, null, 77, null, 76, null, 74, null, null, 72, 74, null, null, 76, null, 74, null, null, 79, null, null, 77, null, 76, null, 74, 72, null, null, null, null, null, null, null],
+  play(s,t,d,ch,st){
+   const sec=Math.floor(st/64)%2;
+   const bp={0:0,3:12,6:7,8:0,10:10,12:7,14:5};if(s in bp)tone(t,ch[0]+bp[s]-12,d*1.3,'triangle',.24,{a:.006,r:.08});
+   if(s===0||s===6||s===8||s===14)ch.slice(1).forEach(x=>{tone(t,x,d*(s===0?3:1.4),'triangle',.026,{a:.006,r:.25});tone(t,x+12,d*1.2,'sine',.01,{a:.004,r:.2})});
+   if(sec===1&&(s===2||s===10))[ch[2]+12,ch[3]+12].forEach(x=>{tone(t,x,d*.9,'sawtooth',.018,{det:7,a:.01,r:.06});tone(t,x,d*.9,'sawtooth',.018,{det:-7,a:.01,r:.06})});
+   const m=this.hook[st%64];if(m)tone(t,m,d*2.2,'sine',.085,{echo:1,a:.02,r:.18});
+   if(s===0||s===10)drum(t,'k',.4);if(s===4||s===12){drum(t,'s',.24);drum(t,'v',.05)}
+   if(s%2===0)drum(t,'h',s%4===2?.06:.035);if(s===6||s===14)drum(t,'v',.035)}},
  lofi:{n:'Office: lofi beats',bpm:76,lp:1900,swing:.62,ch:[[50,53,57,60,64],[43,53,57,59,64],[48,52,55,59,62],[45,52,55,61,64]],mel:genMel(57,64,[62,64,65,67,69,72,74],.26,2),
   play(s,t,d,ch,st){if(s===0||s===7)ch.forEach(n=>tone(t,n,d*3,'square',.022,{a:.01,r:.15}));if(s===0||s===3||s===10)tone(t,ch[0]-12,d*2.5,'triangle',.34);const m=this.mel[st%64];if(m)tone(t,m+12,d*2.2,'triangle',.08,{echo:1});if(s===0||s===10)drum(t,'k',.42);if(s===4||s===12)drum(t,'s',.24);if(s%2===0)drum(t,'h',.04);if(Math.random()<.35)drum(t,'v',.02)}}
 };
@@ -2516,7 +2633,7 @@ function mSync(){
   MUS.master.gain.setValueAtTime(0,c.currentTime);MUS.master.gain.linearRampToValueAtTime(.16,c.currentTime+.6);
   if(!MUS.timer)MUS.timer=setInterval(mTick,25)},280);
 }
-const VOICE={cd:[57,'square'],am:[64,'square'],sg:[67,'triangle'],sr:[50,'square'],so:[74,'square'],it:[55,'triangle'],in:[69,'square'],wh:[72,'triangle'],dr:[59,'square'],ro:[62,'triangle'],c1:[48,'square'],c2:[66,'triangle'],c3:[61,'square'],boss:[58,'square']};
+const VOICE={bz:[66,'square'],cd:[57,'square'],am:[64,'square'],sg:[67,'triangle'],sr:[50,'square'],so:[74,'square'],it:[55,'triangle'],in:[69,'square'],wh:[72,'triangle'],dr:[59,'square'],ro:[62,'triangle'],c1:[48,'square'],c2:[66,'triangle'],c3:[61,'square'],boss:[58,'square']};
 function speak(who,text){
  if(!MUS.on||!MUS.ctx||MUS.ctx.state!=='running')return;const c=MUS.ctx;
  if(!MUS.sfx){MUS.sfx=c.createGain();MUS.sfx.gain.value=.11;MUS.sfx.connect(c.destination)}
@@ -2908,6 +3025,7 @@ function vReport(){
  ${G.length?`<h3>Good calls</h3><ul class="rep good">${G.map(l=>item(l,'good')).join('')}</ul>`:''}
  ${P.length?`<h3>Could do better</h3><ul class="rep poor">${P.map(l=>item(l,'poor')).join('')}</ul>`:''}
  ${O.length?`<details><summary>Mixed decisions (${O.length})</summary><ul class="rep">${O.map(l=>item(l,'ok')).join('')}</ul></details>`:''}
+ ${(S.notes||[]).length?`<h3>Wisdom you kept</h3><p class="mut">The Post-its you saved from the office walls.</p><div class="pi-grid">${S.notes.map((k,i)=>`<div class="pi-sm" style="--pc:${PICOL[i%PICOL.length]};--r:${i%2?1:-1.5}deg"><p>${esc(WISDOM[k])}</p></div>`).join('')}</div>`:''}
  </div>`;
 }
 function logText(){
@@ -2958,7 +3076,80 @@ function vVend(q){const d=S.day,n=d.vend||0,left=VMAX-n;
  <div class="vgrid">${VEND.map((it,i)=>`<button class="opt vitem" data-act="buy" data-i="${i}" ${left<=0||S.money<it.p?'disabled':''}><b>${esc(it.n)}</b><span class="vp">S$${it.p}</span><span class="mut vd">${esc(it.d)}</span><span>${fx(it.fx)}</span></button>`).join('')}</div>
  <div class="lesson"><b>Career lesson</b>Snacks patch you up for an hour. Sleep, breaks and boundaries are what actually keep you going.</div>
  <button class="btn" data-act="next">Walk away</button>`}
+/* ================= POST-IT WISDOM ================= */
+const WISDOM=['Done is better than perfect. But check the client’s name first.','Ask “what problem are we solving?” before you open Figma.','Feedback is about the work, not about you.','Write down every brief. Memory is not a filing system.','Under-promise the deadline. Over-deliver the thinking.','Show three options: safe, stretch, wild. Then recommend one.','Name your files like someone else will open them. Because they will.','Rest is part of the process, not a reward for finishing it.','A good question in a meeting beats a perfect slide.','Ideas are cheap. Iterations are where the work is.','“I don’t know yet, let me find out” is a full sentence.','Protect your mornings for deep work. Meetings can have the afternoon.','If it’s not in writing, it didn’t happen. Follow up with an email.','Kill your darlings. Keep a folder for them, though.','Clients buy confidence. Explain your “why” in one sentence.','Small, steady progress beats heroic all-nighters.','Your portfolio is what you did. Your reputation is how you did it.','Learn the brand guidelines before you break them.','Scope creep starts with “quick one ah”. Clarify before you say yes.','Don’t compare your chapter 1 to someone else’s chapter 20.','Steal like an artist. Credit like a professional.','Every “no” to a distraction is a “yes” to your best work.','Constraints are a creative brief in disguise.','Ask for feedback early, while changes are still cheap.','Be kind to the printer guy. He saves your life at 5pm.','Timebox your exploring. Then commit.','Make it work, make it right, make it pretty. In that order.','The best designers listen more than they pitch.','Stuck? Change the medium: sketch it, walk it, talk it out.','Your health is the only deadline that can’t be extended.','Batch your questions. Respect other people’s focus too.','Celebrate small wins. Nobody else will remember to.','Check it on a phone. Then check it in the sun.','Good work speaks. Good documentation keeps it speaking.','Boundaries aren’t walls. They’re doors with opening hours.','You are not your last crit.'];
+const PICOL=['#ffe28a','#f8b2cf','#a9e8c2','#a6f4ef','#d9cff5'];
+function postits(){
+ const d=S.day;if(!d)return[];if(d.pis)return d.pis;S.notes=S.notes||[];
+ let sd=(S.r*7919+(S.co?S.co.id.length*131:0)+(S.minHp||0))%2147483647||7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+ const pool=WISDOM.map((_,i)=>i).filter(i=>!S.notes.includes(i)),all=pool.length>=3?pool:WISDOM.map((_,i)=>i);
+ const picks=[];while(picks.length<3&&picks.length<all.length){const k=all[Math.floor(rn()*all.length)];if(!picks.includes(k))picks.push(k)}
+ const xs=[];d.pis=picks.map((k,i)=>{let x;for(let t=0;t<30;t++){x=Math.round(20+rn()*228);if(xs.every(o=>Math.abs(o-x)>36))break}xs.push(x);return{k,x,y:Math.round(26+rn()*14),c:PICOL[Math.floor(rn()*PICOL.length)],tilt:rn()<.5?-1:1}});
+ return d.pis;
+}
+function drawPostits(t){
+ postits().forEach(p=>{const saved=S.notes.includes(p.k),read=(S.piRead||[]).includes(p.k);
+  R(p.x-3,p.y-3,8,8,'rgba(20,18,46,.25)');R(p.x-4,p.y-4,8,8,p.c);R(p.x-4,p.y-4,8,2,'rgba(255,255,255,.35)');
+  R(p.x+2,p.y+2,2,2,'rgba(0,0,0,.18)');R(p.x-3,p.y-1,5,1,'#56489e');R(p.x-3,p.y+1,4,1,'#56489e');
+  if(saved){R(p.x-1,p.y-6,2,2,'#e8364f');R(p.x,p.y-4,1,1,'#8c2160')}
+  else if(!read&&Math.sin(t*4+p.x)>.3){R(p.x+4,p.y-6,1,3,'#fff9ea');R(p.x+3,p.y-5,3,1,'#fff9ea')}});
+}
+function vPostit(q){const t=WISDOM[q.k],saved=S.notes.includes(q.k),col=(postits().find(p=>p.k===q.k)||{}).c||'#ffe28a';
+ return `<div class="pi-wrap"><div class="pi-big" style="--pc:${col}"><span class="pi-tape" aria-hidden="true"></span><p>${esc(t)}</p><small>Found on the wall at ${esc(S.co.n)}</small></div>
+ <div class="pi-side"><span class="tag">Post-it note · ${S.notes.length} saved</span><h2>A note on the wall</h2><p class="mut">Someone left this here. Keep it if it speaks to you; your saved notes appear on your report at the end.</p>
+ <div class="row"><button class="btn ${saved?'g':'p'}" data-act="pisave" data-i="${q.k}" aria-pressed="${saved}">${saved?'★ Saved to my wall':'☆ Save to my wall'}</button><button class="btn" data-act="next">${saved?'Done':'Leave it'}</button></div></div></div>`}
+function vPiList(){const n=S.notes||[];
+ return `<span class="tag">My wall</span><h2>Post-its you kept (${n.length})</h2>${n.length?`<div class="pi-grid">${n.map((k,i)=>`<div class="pi-sm" style="--pc:${PICOL[i%PICOL.length]};--r:${i%2?1:-1.5}deg"><p>${esc(WISDOM[k])}</p><button class="pi-x" data-act="pisave" data-i="${k}" aria-label="Remove this note">✕</button></div>`).join('')}</div>`:'<p class="mut">Nothing yet. Look for little coloured notes on the office walls and tap them.</p>'}
+ <div class="row" style="margin-top:12px"><button class="btn" data-act="next">Close</button></div>`}
+/* ================= PHONE UI ================= */
+const PHC={
+ l_family:{app:'Chats',chat:'Family 🏠',from:'Mum',grp:1,c:'#e2508f',m:'Ah Ma’s 80th dinner is Wednesday 7pm. Everybody must come ah, your cousins all taking leave. You can or not? 🎂'},
+ l_sick:{app:'Chats',chat:'Mum',from:'Mum',c:'#e2508f',m:'Why your voice like that this morning? You sick ah? Got fever must see doctor, don’t act strong 😤'},
+ l_phone:{app:'Chats',chat:'FixIt Phone Repair',from:'FixIt Phone Repair',biz:1,c:'#14869a',m:'Hi! Your screen replacement quote is S$250, ready by tomorrow 6pm. Reply to confirm 🙂'},
+ l_gig:{app:'Chats',chat:'Sarah 🥐',from:'Sarah',c:'#ee8a3c',m:'Babe!! My bakery finally opening 😭 Can design the logo for me this weekend? I pay you S$400! 🙏'},
+ l_friend:{app:'Chats',chat:'Nadia',from:'Nadia',c:'#968ad6',m:'u awake? he broke up with me 😭😭 can call?'},
+ l_compare:{app:'Chats',chat:'TP CMD Class of ’27',from:'Marcus',grp:1,c:'#1d6a63',m:'GUYS I GOT THE FULL-TIME OFFER AT THE AGENCY 😭🙏 humbled to be starting my career journey!!'},
+ l_mrt:{app:'MRT Alerts',chat:'MRT Alerts',from:'MRT Alerts',biz:1,c:'#c2336f',m:'[NSL] Due to a train fault, please expect an additional 30 minutes travel time between Ang Mo Kio and Bishan.'},
+ l_allow:{app:'Mail',chat:'HR & Payroll',from:'HR & Payroll',biz:1,c:'#56489e',m:'Hi, apologies! Due to a payroll error, your intern allowance for this month will be delayed by about a week.'},
+ l_back:{app:'Health',chat:'Health',from:'Health',biz:1,c:'#41ad8e',m:'You sat for 9h 40m today. Posture score: 34/100 🐢 Time for a stretch?'},
+ l_rain:{app:'Weather',chat:'Weather SG',from:'Weather SG',biz:1,c:'#1fb5c9',m:'⛈️ Lightning alert: heavy thundery showers expected over the next 2 hours.'},
+ l_parents:{app:'Chats',chat:'Dad',from:'Dad',c:'#3f3580',m:'This internship ah, after you graduate they will hire you or not? Otherwise civil service more stable 🤔'}};
+const DECOY=[{app:'Chats',t:'Intern gang 🧋',p:'47 new messages',c:'#ee8a3c',ago:'12m'},{app:'Grab',t:'Your GrabFood order',p:'Chicken rice is on the way! 🛵',c:'#41ad8e',ago:'1h'},{app:'EZ-Link',t:'Low balance',p:'Card balance S$2.40. Top up soon.',c:'#1fb5c9',ago:'3h'},{app:'Shopee',t:'12.12 deals',p:'Your cart items are on sale!',c:'#ee8a3c',ago:'5h'}];
+function isPhone(it){if(!it)return false;if(it.t==='msg')return it.h==='Your phone';
+ if(it.t==='ev'){const e=EV.find(x=>x.id===it.id);return !!e&&e.w==='me'}
+ if(it.t==='qs'){const qid=it.qid||(S.quest&&S.quest.id);if(!qid)return false;const qq=QD(qid),si=it.si!=null?it.si:S.quest?S.quest.step:-1,st=qq&&qq.steps[si];return !!st&&st.at==='phone'}return false}
+function phCtx(it){
+ if(it.t==='ev'){const e=EV.find(x=>x.id===it.id),c=PHC[e.id]||{app:'Chats',chat:'Notes',from:'Notes',biz:1,c:'#56489e',m:e.tx};
+  return {...c,m:T(c.m),ti:T(e.ti),note:T(e.tx),ch:e.ch.map(x=>T(x.t)),act:'ch',pick:it.pick,o:it.pick>=0?T(it.o||e.ch[it.pick].o):'',l:it.pick>=0?T(e.ch[it.pick].l):'',d:it.d,stress:it.stress,ex:''}}
+ const qq=QD(it.qid||S.quest.id),st=qq.steps[it.si!=null?it.si:S.quest.step],c=st.ch[it.pick]||null;
+ return {app:'Chats',chat:'Intern gang 🧋',from:first(nm('so')),grp:1,c:'#ee8a3c',m:T(st.tx.replace(/^You open the chat:\s*/,'')),ti:esc(qq.n),note:'Side quest · '+esc(qq.n),ch:st.ch.map(x=>T(x.t)),act:'qch',pick:it.pick,o:c?T(c.o):'',l:c?T(c.l):'',d:it.d,stress:it.stress,quest:it}}
+function phIco(a){return{Chats:'💬',Mail:'✉️',Health:'❤️','MRT Alerts':'🚆',Weather:'⛅',Grab:'🛵','EZ-Link':'💳',Shopee:'🛍️'}[a]||'🔔'}
+function phStatus(){const h=S.day&&S.day.worked?'5:48':'10:24';return `<div class="ph-sb"><span>${h}</span><span class="ph-ic" aria-hidden="true">▾ ◢ ▮ 84%</span></div>`}
+function vPhone(it){
+ const shell=(inner,below='')=>`<div class="phwrap"><div class="phone" role="region" aria-label="Your phone">${phStatus()}${inner}<div class="ph-nav" aria-hidden="true"><i>|||</i><i>◯</i><i>‹</i></div></div>${below}</div>`;
+ const card=(n,i,click)=>`<${click?'button':'div'} class="ph-n ${click?'hot':''}" ${click?`data-act="popen" aria-label="Open message from ${esc(n.t)}"`:''}><span class="ph-av" style="background:${n.c}">${esc((n.t.replace(/[^A-Za-z]/g,'')||'?')[0])}<i>${phIco(n.app)}</i></span><span class="ph-nt"><b>${esc(n.t)}</b> <small>· ${n.ago}</small><span>${n.p}</span></span><span class="ph-chev">${click?'<em>1</em>':'⌄'}</span></${click?'button':'div'}>`;
+ const tiles=`<div class="ph-tiles" aria-hidden="true"><span class="on">📶 Wi-Fi</span><span class="on">✱ Bluetooth</span><span>🔕 Do not disturb</span><span>◐ Dark theme</span></div>`;
+ if(it.t==='msg'){
+  return shell(`${tiles}<div class="ph-list">${DECOY.map((n,i)=>card(n,i,0)).join('')}</div><p class="ph-empty">No new messages from work. Just the intern group chat being the intern group chat.</p><div class="ph-foot"><span>Manage</span><button class="ph-clear" data-act="next">Clear all</button></div>`);
+ }
+ const x=phCtx(it);
+ if(!it.open&&x.pick<0){
+  const hot={app:x.app,t:x.grp?`${x.chat}`:x.chat,p:`${x.grp?esc(x.from)+': ':''}${x.m}`,c:x.c,ago:'now'};
+  return shell(`${tiles}<div class="ph-list">${card(hot,0,1)}${DECOY.slice(0,3).map((n,i)=>card(n,i,0)).join('')}</div><p class="ph-hint">Tap the new notification to open it.</p>`);
+ }
+ const ini=(x.chat.replace(/[^A-Za-z]/g,'')||'?')[0];
+ const inMsg=`<div class="ph-b in">${x.grp?`<b class="ph-from" style="color:${x.c}">${esc(x.from)}</b>`:''}${x.m}<small>10:21</small></div>`;
+ let thread=`<div class="ph-day">Today</div><div class="ph-note">📌 ${x.note}</div>${inMsg}`;
+ if(x.pick>=0)thread+=`<div class="ph-b out">${x.ch[x.pick]}<small>10:24 <span class="ph-tick">✓✓</span></small></div><div class="ph-note res">${x.o}</div>`;
+ const replies=x.pick<0?`<div class="ph-replies" role="group" aria-label="Choose your reply"><span class="ph-rl">Reply with…</span>${x.ch.map((c,i)=>`<button class="ph-r" data-act="${x.act}" data-i="${i}">${c}</button>`).join('')}</div>`:'';
+ const chat=`<div class="ph-head"><span aria-hidden="true">←</span><span class="ph-av sm" style="background:${x.c}">${esc(ini)}</span><span class="ph-hn"><b>${esc(x.chat)}</b><small>${x.biz?'Business account':x.grp?'group · tap for info':'online'}</small></span><span class="ph-hic" aria-hidden="true">📹 📞 ⋮</span></div>
+  <div class="ph-thread">${thread}</div>${replies}<div class="ph-input" aria-hidden="true"><span>☺</span><span class="ph-field">Message</span><span>📎</span><span class="ph-mic">🎤</span></div>`;
+ const below=x.pick>=0?`<div class="win ph-after">${x.d&&x.d.length?`<div>${chips(x.d)}</div>`:''}${x.stress?stressBox(x.stress):''}${x.quest&&x.quest.res==='win'?`<div class="lesson" style="border-color:var(--hp)"><b style="color:var(--hp)">Quest complete!</b>+1 life. <span class="hearts">${[...Array(S.lives)].map(()=>heart(1)).join('')}</span></div>`:x.quest&&x.quest.res==='fail'?`<div class="lesson"><b style="color:var(--hp)">Quest failed</b>No extra life this time.</div>`:''}<div class="lesson"><b>Career lesson</b>${x.l}</div><button class="btn" data-act="next">Put phone away</button></div>`:'';
+ return shell(chat,below);
+}
 function vSheetItem(q){
+ if(q.t==='pi')return vPostit(q);
+ if(q.t==='pilist')return vPiList();
  if(q.t==='vend')return vVend(q);
  if(q.t==='plan')return vPlan()+'';
  if(q.t==='msg')return `<h2>${esc(q.h)}</h2>${esc(q.p).split('\n\n').map(p=>`<p>${p}</p>`).join('')}${q.d?`<div>${chips(q.d)}</div>`:''}<div class="row" style="margin-top:12px"><button class="btn" data-act="next">OK</button></div>`;
@@ -2990,14 +3181,14 @@ function vSheetItem(q){
 function vOffice(){
  return `<div class="game">${hud()}<div class="scw"><div class="stage"><canvas id="ocv" class="scn" width="${OW}" height="${OH}" aria-label="The office. Walk around and talk to colleagues."></canvas><div class="quip" hidden></div><div class="prompt" hidden></div></div>
  <div class="pad"><div class="dpad"><button data-dir="u" aria-label="Up">▲</button><button data-dir="l" aria-label="Left">◀</button><button data-dir="d" aria-label="Down">▼</button><button data-dir="r" aria-label="Right">▶</button></div>
- <div class="padr"><button class="btn p" id="usebtn" data-act="use" disabled>Walk up to something</button><button class="btn t" data-act="phone">Phone${S.day.todo.some(x=>x.at==='phone')||(qStep()&&qStep().at==='phone')?' <span class="badge">1</span>':''}</button></div></div>
+ <div class="padr"><button class="btn p" id="usebtn" data-act="use" disabled>Walk up to something</button><button class="btn t" data-act="phone">Phone${S.day.todo.some(x=>x.at==='phone')||(qStep()&&qStep().at==='phone')?' <span class="badge">1</span>':''}</button><button class="btn g" data-act="pilist">📝 Post-its${(S.notes||[]).length?` <span class="badge">${S.notes.length}</span>`:''}</button></div></div>
  <p class="mut keys">Arrow keys or WASD to walk · E to interact · or tap where to go · <b>♪ ${esc(TRACKS[S.vibe||'lofi'].n)}</b></p></div>
  <div class="act" id="act">${vToday()}</div>${side()}</div>`;
 }
 
 function renderSheet(){
  const sh=$('#sheet'),ve=$('#veil');
- if(S&&S.phase==='office'&&S.sheetQ.length){const it=S.sheetQ[0];sh.innerHTML=it.t==='plan'?vPlan():`<div class="win">${vSheetItem(it)}</div>`;sh.hidden=false;ve.hidden=false;const nk=JSON.stringify([it.t,it.id||it.who||it.qid,S.sheetQ.length]);if(sh.dataset.k!==nk){sh.scrollTop=0;sh.dataset.k=nk}const vk=nk+'|'+it.pick;if(sh.dataset.v!==vk){sh.dataset.v=vk;voiceFor(it)}}
+ if(S&&S.phase==='office'&&S.sheetQ.length){const it=S.sheetQ[0];sh.innerHTML=it.t==='plan'?vPlan():isPhone(it)?vPhone(it):`<div class="win">${vSheetItem(it)}</div>`;sh.hidden=false;ve.hidden=false;const nk=JSON.stringify([it.t,it.id||it.who||it.qid,S.sheetQ.length]);if(sh.dataset.k!==nk){sh.scrollTop=0;sh.dataset.k=nk}const vk=nk+'|'+it.pick;if(sh.dataset.v!==vk){sh.dataset.v=vk;voiceFor(it)}}
  else{sh.hidden=true;ve.hidden=true;sh.innerHTML=''}
 }
 function render(){
@@ -3097,6 +3288,9 @@ function act(a,d){
    dd.vend=(dd.vend||0)+1;S.snacks=(S.snacks||0)+it.p;const b=snap();apply({...it.fx,m:-it.p});q.d=diff(b,snap());
    q.last=['*clunk* ','*whirr… clunk* ','*thunk* '][dd.vend%3]+it.n+(it.n==='Energy drink'?'. Your heart rate disagrees with your life choices.':'. Small win.');
    if(MUS.on)speak('wh','clunk');const x=burn();if(x===1)S.sheetQ.splice(1,0,{t:'burn'});break}
+  case 'pisave':{S.notes=S.notes||[];const k=+d.i,i=S.notes.indexOf(k);if(i>=0)S.notes.splice(i,1);else{S.notes.push(k);toast('Saved to your wall 📌')}break}
+  case 'pilist':S.sheetQ.push({t:'pilist'});break;
+  case 'popen':{const q=S.sheetQ[0];if(q)q.open=1;break}
   case 'npc':return;
   case 'copy':{const txt=logText();try{navigator.clipboard.writeText(txt).then(()=>toast('Reflection copied'),()=>toast('Copy blocked. Open “Show reflection as text”.'))}catch(e){toast('Copy blocked. Open “Show reflection as text”.')}return}
  }
