@@ -568,6 +568,42 @@ body:has(#pvbar) .radio{bottom:190px}
 .rmini{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;padding:6px 14px 6px 6px;cursor:pointer;font:600 13px Nunito,sans-serif;max-width:280px}.rmini b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rmini span:last-child{color:#1ed760;white-space:nowrap}
 @media(max-width:760px){.radio{position:sticky;bottom:8px;width:auto;margin:12px 10px}body:has(#pvbar) .radio{bottom:180px}.radio.min{width:max-content}}
 </style>
+<style>
+img.spr.spkp{width:56px;height:74px;padding:3px 5px}
+.who.spk{gap:12px;margin-bottom:8px}.who.spk>div{display:flex;flex-direction:column;gap:1px}
+.spkn{font:22px/1 "Jersey 15",monospace;letter-spacing:.02em}.spkr{font-size:13px;font-weight:700;color:var(--mut)}.who.spk .tag{margin-top:3px;align-self:flex-start}
+.bwho{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:13px}.bwho img.spr.xs{width:22px;height:29px;padding:1px 2px}
+img.spr.xs{width:26px;height:34px;padding:1px 3px}
+.sbw{display:flex;align-items:center;gap:6px;margin-bottom:4px}.sbw>span{display:flex;flex-direction:column;line-height:1.1}.sbw small{font-weight:600;font-size:11px;opacity:.75}.sbw img.spr.xs{background:#fff}
+.doc-wrap{max-width:900px;margin:14px auto}
+.doc{background:#fffef9;color:#1d1b2e;padding:clamp(18px,4vw,48px);box-shadow:0 0 0 1px #d6d0bf,8px 12px 0 rgba(33,29,69,.25);font-family:Nunito,sans-serif;line-height:1.5}
+.doc-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:3px solid #c8102e;padding-bottom:10px}
+.doc-org{display:flex;flex-direction:column}.doc-org b{font-size:20px;letter-spacing:.02em;color:#c8102e}.doc-org span{font-size:13px;color:#555}
+.doc-ref{font-size:12px;color:#777;align-self:flex-end}
+.doc-title{font:28px/1.15 Nunito,sans-serif;font-weight:800;margin:18px 0 12px}.doc-title span{font-weight:600;color:#555;font-size:20px}
+.doc-meta{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:6px}.doc-meta th{text-align:left;color:#666;font-weight:700;padding:5px 8px 5px 0;white-space:nowrap;width:1%}.doc-meta td{padding:5px 16px 5px 0;border-bottom:1px solid #eee}
+.doc-sec{margin-top:22px}.doc-sec h2{font:800 17px Nunito,sans-serif;margin:0 0 10px;padding-bottom:4px;border-bottom:1px solid #ddd;color:#1d1b2e}
+.doc-grade{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.gbox{flex:none;width:130px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid #1d1b2e;background:#fff}
+.gbox .gl{font:900 64px/1 Nunito,sans-serif}.gbox .gp{font-size:12px;color:#555;margin-top:4px}
+.g-Z,.g-A{background:#e7f7ee;border-color:#1d6a63}.g-Bp,.g-B{background:#eef6ff;border-color:#1d3a8a}.g-Cp,.g-C{background:#fff8e1;border-color:#a8790a}.g-Dp,.g-D{background:#fff0e6;border-color:#c2552e}.g-F{background:#fdecef;border-color:#c8102e}
+.gtext{flex:1 1 300px}.gtext p{margin:0 0 6px}.gdesc{font-size:20px;font-weight:800}.gscore{font-size:16px}
+.doc-tbl{width:100%;border-collapse:collapse;font-size:14px}.doc-tbl th{background:#1d1b2e;color:#fff;text-align:left;padding:7px 8px;font-weight:700}.doc-tbl td{padding:7px 8px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+.doc-tbl tr.tot td{font-weight:800;border-top:2px solid #1d1b2e;background:#f7f5ee}
+.dbar{display:inline-block;width:60px;height:8px;background:#e5e5e5;margin-right:8px;vertical-align:middle}.dbar i{display:block;height:100%;background:#1d6a63}
+.doc-tbl.gs tr.on td{background:#fff1c2;font-weight:800}
+.doc-dec{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.dk{flex:1 1 120px;border:2px solid #ddd;padding:10px;text-align:center;font-size:13px;font-weight:700}.dk b{display:block;font-size:30px}.dk.good b{color:#1d6a63}.dk.poor b{color:#c8102e}
+details.more{border:1px solid #ddd;margin:8px 0;background:#fff}details.more>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;font-weight:800;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}details.more>summary em{font-style:normal;font-size:13px;color:#fff;background:#1d1b2e;padding:4px 10px;white-space:nowrap}
+details.more[open]>summary em::after{content:" ▲"}details.more:not([open])>summary em::after{content:" ▼"}
+details.more ul{margin:0;padding:6px 14px 12px 30px}
+.doc .rep li{margin-bottom:10px}
+.doc-sign{display:flex;gap:30px;flex-wrap:wrap;margin-top:34px}.doc-sign>div{flex:1 1 220px;display:flex;flex-direction:column}.sigline{font:24px "Jersey 15",monospace;border-bottom:1px solid #333;padding-bottom:2px}.doc-sign small{color:#666;font-size:12px;margin-top:3px}
+.doc-foot{font-size:11px;color:#888;margin:24px 0 0;text-align:center}.doc-note{font-size:12px;margin-top:6px}
+.doc-actions{justify-content:center;margin-top:12px}
+@media(max-width:600px){.doc-meta th,.doc-meta td{display:block;width:auto;padding:2px 0}.doc-meta td{padding-bottom:8px}.doc-tbl{font-size:12.5px}.doc-tbl td:last-child,.doc-tbl th:last-child{display:none}.gbox{width:100px;height:100px}.gbox .gl{font-size:48px}}
+@media print{#toast{display:none}body *{visibility:hidden}.doc,.doc *{visibility:visible}.doc{position:absolute;left:0;top:0;width:100%;box-shadow:none}details.more{break-inside:avoid}details.more>ul{display:block}}
+</style>
 <script>
 {
 const KEY='survive-internship-please-v2';
@@ -1363,6 +1399,8 @@ const BOSSAV={
  moon:A({skin:11,hair:'Long wavy',hc:'Copper',eye:'Red frame',top:'Graphic tee',tc:'Yellow',out:'Kimono jacket',oc:'Pink',bot:'Cargo pants',bc:'Black',sh:'Platform boots',scol:'Black',jew:'Big hoops'}),
  ahhuat:A({skin:3,hair:'Two-block',hc:'Soft black',head:'Backwards cap',top:'Oversized boxy tee',tc:'Red',pr:'Slogan',pc:'Yellow',bot:'Baggy jeans',bc:'Blue',sh:'Chunky sneakers',scol:'White',jew:'Gold chain'}),
  merlion:A({skin:2,hair:'Bob',hc:'Dark brown',eye:'Thin wire',top:'Puff-sleeve blouse',tc:'Cream',out:'Blazer',oc:'Navy',bot:'Midi skirt',bc:'Navy',sh:'Block heels',scol:'Black',jew:'Pearl necklace'}),
+ tvwa:A({skin:3,hair:'Slick back',hc:'Jet black',eye:'Square black',top:'Turtleneck',tc:'Black',out:'Blazer',oc:'Black',bot:'Tailored slacks',bc:'Black',sh:'Loafers',scol:'Black',jew:'Smartwatch'}),
+ shady:A({skin:8,head:'Tudung',hc:'Purple',eye:'Pink tint',top:'Oversized boxy tee',tc:'Lime',pr:'Sparkles',pc:'White',out:'Windbreaker',oc:'Lilac',bot:'Wide-leg trousers',bc:'Black',sh:'Chunky sneakers',scol:'White',bag:'Sling bag',bgc:'Black',jew:'Gold chain'}),
  nova:A({skin:1,hair:'Long straight',hc:'Brown',top:'Turtleneck',tc:'Cream',out:'Oversized blazer',oc:'Grey',bot:'Wide-leg trousers',bc:'Cream',sh:'Loafers',scol:'Brown',jew:'Small hoops'})
 };
 const NPCX={
@@ -3044,15 +3082,16 @@ function trackFor(){
 const heart=on=>`<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="${on?'#ff5d73':'#9aa0b8'}" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/><path fill="#fff" d="M1 1h1v1H1z"/></svg>`;
 
 /* ---- title students: poses, expressions and hover voices ---- */
-const JLINES=['SIP here I come!','Got my offer letter liao!','Portfolio ready, can!','Wah, a real studio sia!','Bring on the client feedback!'];
+const JLINES=['SIP era unlocked, let’s gooo!','Offer letter secured. Huat ah!','No cap, my portfolio damn solid.','Wah, real studio sia, I’m lowkey shaking.','Client say “make it pop”? Say less.','It’s giving main character energy.','Steady lah, we slay this 9-to-5.','Bestie, deadline is tmr meh?!','Shiok, finally can earn my own kopi money.','Delulu is the solulu, trust.','Boss want “more wow”, can or not?','Bojio! You all go makan without me?','Ownself check ownself kerning, can.','Sian, Monday again ah… jk, let’s go!','That brief damn jialat but we move.','Return offer? Manifesting liao.','Lowkey stalked the studio IG at 3am.','Real or not, got allowance one?','Comic Sans? Bro, that one red flag.','Ate and left no crumbs, confirm plus chop.'];
+let jLast=-1;const jPick=()=>{let k;do k=Math.floor(Math.random()*JLINES.length);while(k===jLast);return jLast=k};
 const JDELAY=[0,.3,.15,.45,.6];
 setInterval(()=>{const ws=document.querySelectorAll('.jwrap');if(!ws.length)return;const now=performance.now()/1000;
  ws.forEach(w=>{const i=+w.dataset.j,img=w.firstElementChild,t=((now+1.5-JDELAY[i])%1.5)/1.5;let ex;
   if(w.classList.contains('talk'))ex=Math.floor(now*6)%2?'h':'n';
   else if(t>.2&&t<.78)ex='j';else ex=(Math.floor(now*.7+i*1.3)%5===0)?'n':'h';
   if(img.dataset.ex!==ex){img.dataset.ex=ex;img.src=aurl(JUMPERS[i],ex)}})},90);
-function jTalk(w){const i=+w.dataset.j;if(w.classList.contains('talk'))return;const b=w.querySelector('.jbub');b.textContent=JLINES[i];b.hidden=false;w.classList.add('talk');
- try{mGesture();speak('j'+i,JLINES[i]+' '+JLINES[i])}catch(e){}
+function jTalk(w){const i=+w.dataset.j;if(w.classList.contains('talk'))return;const b=w.querySelector('.jbub');const ln=JLINES[jPick()];b.textContent=ln;b.hidden=false;w.classList.add('talk');
+ try{mGesture();speak('j'+i,ln+' '+ln)}catch(e){}
  setTimeout(()=>{w.classList.remove('talk');b.hidden=true},1600)}
 document.addEventListener('pointerover',e=>{const w=e.target.closest&&e.target.closest('.jwrap');if(w&&e.pointerType!=='touch')jTalk(w)});
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('.jwrap');if(w)jTalk(w)});
@@ -3294,7 +3333,7 @@ function vIv(){
  const bossLine=done?(ok?`We’d love to have you! S$${c.al.toLocaleString()} a month, 20 weeks from 4 January. Welcome to ${c.n}!`:`Thanks for coming in. We’ve decided to go with another candidate. Here’s some feedback…`):iv.pick<0?q.q:q.o[iv.pick][2];
  const meLine=done?(ok?'Yes! I accept!':'Thank you for your time.'):iv.pick<0?'':q.o[iv.pick][0];
  const scene=`<div class="stage ivstage"><canvas class="scn" data-scene="interview" width="320" height="180" aria-label="Interview room: you and ${esc(b.n)} across a table"></canvas>
-  <div class="sb sb-r"><b>${esc(first(b.n))}</b>${esc(bossLine)}</div>${meLine?`<div class="sb sb-l"><b>${esc(S.name||'You')}</b>${esc(meLine)}</div>`:''}</div>`;
+  <div class="sb sb-r"><span class="sbw">${aimg(b.av,'n','xs')}<span><b>${esc(b.n)}</b><small>${esc(b.t)}</small></span></span>${esc(bossLine)}</div>${meLine?`<div class="sb sb-l"><span class="sbw">${aimg(S.look,'n','xs')}<span><b>${esc(S.name||'You')}</b><small>Applicant</small></span></span>${esc(meLine)}</div>`:''}</div>`;
  let panel;
  if(done){
   panel=`<div class="win"><span class="tag">${esc(c.n)} · ${esc(ROLES[iv.role].n)}</span><h2>${ok?'You got the offer!':'They went with someone else'}</h2><p>Interview score: <b>${iv.score}</b> / ${qs.length*2} (needed ${passMark()})</p>
@@ -3377,7 +3416,7 @@ function vPlan(){
 }
 function vQueue(){return vItem(S.queue[0])}
 function vItem(q){
- if(q.t==='dress')return `<div class="win"><span class="tag">${dateOf(S.r)} · arriving at the office</span><h2>${['Missed the dress code','Not quite right','Fine','Good fit','Nailed the dress code'][q.sc+2]}</h2>${aimg(S.look,q.sc>=0?'h':'s','sm')}<p>${T(q.l)}</p><div>${chips(q.d)}</div><div class="row" style="margin-top:12px"><button class="btn" data-act="next">Get to work</button></div></div>`;
+ if(q.t==='dress')return `<div class="win"><span class="tag">${dateOf(S.r)} · arriving at the office</span><h2>${['Missed the dress code','Not quite right','Fine','Good fit','Nailed the dress code'][q.sc+2]}</h2>${(()=>{const m=String(q.l).match(/\{(cd|am|sg|sr|so|it|in|bz|wh|dr|ro)\}/);return spkHead(m?m[1]:'me',q.sc>=0?'h':'s',m?'Comments on your outfit':'Your outfit today')})()}<p>${T(q.l)}</p><div>${chips(q.d)}</div><div class="row" style="margin-top:12px"><button class="btn" data-act="next">Get to work</button></div></div>`;
  if(q.t==='sum')return `<div class="win"><span class="tag">6pm wrap-up</span><h2>Workday done</h2>
   ${q.done.length?`<p><b>Delivered:</b> ${q.done.map(esc).join(' · ')}</p>`:''}
   ${q.missed.length?`<p style="color:#d8344f"><b>Missed deadline:</b> ${q.missed.map(esc).join(' · ')}</p>`:''}
@@ -3391,8 +3430,8 @@ function vItem(q){
   const good=q.pick>=0&&q.d.filter(x=>x[2]).length>=q.d.filter(x=>!x[2]).length;
   const ex=q.pick<0?(e.w==='me'?myEx():'n'):good?'h':'s';
   const sub=e.w==='me'?'You':`${nm(e.w)} · ${title(e.w)}`;
-  return `<div class="win"><div class="who">${face(e.w,ex)}<div><span class="tag">${cat} · ${esc(sub)}</span><h2>${T(e.ti)}</h2></div></div><p>${T(e.tx)}</p>
-  ${q.pick<0?e.ch.map((c,i)=>`<button class="opt" data-act="ch" data-i="${i}">${T(c.t)}</button>`).join(''):`<div class="bub you">${T(e.ch[q.pick].t)}</div><p>${T(q.o)}</p><div>${chips(q.d)}</div>${q.stress?stressBox(q.stress):''}<div class="lesson"><b>Career lesson</b>${T(e.ch[q.pick].l)}</div><button class="btn" data-act="next">Continue</button>`}</div>`;
+  return `<div class="win">${spkHead(e.w,ex,cat)}<h2>${T(e.ti)}</h2><p>${T(e.tx)}</p>
+  ${q.pick<0?e.ch.map((c,i)=>`<button class="opt" data-act="ch" data-i="${i}">${T(c.t)}</button>`).join(''):`${youBub(T(e.ch[q.pick].t))}<p>${T(q.o)}</p><div>${chips(q.d)}</div>${q.stress?stressBox(q.stress):''}<div class="lesson"><b>Career lesson</b>${T(e.ch[q.pick].l)}</div><button class="btn" data-act="next">Continue</button>`}</div>`;
  }
  return '';
 }
@@ -3428,22 +3467,71 @@ function vReport(){
 }
 function logText(){
  const e=ending();
- return `Survive Internship, Please: my reflection\n${S.name} · ${ROLES[S.role].n} intern at ${S.co.n} (${S.co.size}, ${S.co.des?'design':'non-design'} company)\nEnding: ${e.h} (score ${e.sc}) · reached week ${S.r} · lives left ${S.lives}\nDelivered ${S.done} tasks, missed ${S.missed} · side quests won ${S.qlog.filter(l=>l.res==='won').length} of ${S.qlog.length}\nReputation ${S.rep} · client satisfaction ${e.cav} · colleague relationships ${e.rav}\n\n`+S.log.map(l=>`Week ${l.w}: ${l.ti} [${l.v==='good'?'Good call':l.v==='poor'?'Could do better':'Mixed'}]\n  I chose: ${l.ch}\n  Lesson: ${l.l}${l.v!=='good'&&l.alt?`\n  Try instead: ${l.alt}`:''}`).join('\n\n')+'\n\nWork habits:\n'+habits().map(h=>`- ${h.t}: ${h.why}${h.fix?' Suggestion: '+h.fix:''}`).join('\n')+'\n\n© 2027 Temasek Polytechnic School of Design. Diploma in Communication Design';
+ return `Survive Internship, Please: my reflection\n${S.name} · ${ROLES[S.role].n} intern at ${S.co.n} (${S.co.size}, ${S.co.des?'design':'non-design'} company)\nEnding: ${e.h} · SIP grade ${sipScore().g[0]} (score ${sipScore().score}) · reached week ${S.r} · lives left ${S.lives}\nDelivered ${S.done} tasks, missed ${S.missed} · side quests won ${S.qlog.filter(l=>l.res==='won').length} of ${S.qlog.length}\nReputation ${S.rep} · client satisfaction ${e.cav} · colleague relationships ${e.rav}\n\n`+S.log.map(l=>`Week ${l.w}: ${l.ti} [${l.v==='good'?'Good call':l.v==='poor'?'Could do better':'Mixed'}]\n  I chose: ${l.ch}\n  Lesson: ${l.l}${l.v!=='good'&&l.alt?`\n  Try instead: ${l.alt}`:''}`).join('\n\n')+'\n\nWork habits:\n'+habits().map(h=>`- ${h.t}: ${h.why}${h.fix?' Suggestion: '+h.fix:''}`).join('\n')+'\n\n© 2027 Temasek Polytechnic School of Design. Diploma in Communication Design';
+}
+const GRADES=[['Z',4.0,'Distinction',90,'Up to the top 5% of candidates may be awarded Z (here: 90 and above)'],['A',4.0,'Excellent',80,'80 and above'],['B+',3.5,'Very Good',75,'75 to <80'],['B',3.0,'Very Good',70,'70 to <75'],['C+',2.5,'Good',65,'65 to <70'],['C',2.0,'Good',60,'60 to <65'],['D+',1.5,'Credit',55,'55 to <60'],['D',1.0,'Credit',50,'50 to <55'],['F',0,'Fail',0,'Below 50']];
+function sipScore(){
+ const L=S.log,G=L.filter(l=>l.v==='good').length,O=L.filter(l=>l.v==='ok').length,tot=L.length,H=S.hab||{};
+ const late=H.evLate||0,ot=H.ot||0,cav=avg(Object.values(S.cl)),rav=avg(Object.values(S.rel));
+ const del=S.done+S.missed?S.done/(S.done+S.missed)*100:0;
+ const comp=[
+  ['Work delivery',25,del,`${S.done} delivered, ${S.missed} missed`],
+  ['Decision quality',25,tot?(G+O*.5)/tot*100:50,`${G} good, ${O} mixed, ${tot-G-O} poor`],
+  ['Professional reputation',15,S.rep,`Reputation ${S.rep}/100`],
+  ['Wellbeing and sustainable pace',15,Math.max(0,100-25*(S.burns||0)-4*Math.max(0,late-4)-Math.max(0,ot-10)),`${S.burns||0} burnout${S.burns===1?'':'s'}, ${late} late nights, ${ot}h overtime`],
+  ['Client satisfaction',10,cav,`Average ${Math.round(cav)}/100`],
+  ['Colleague relationships',10,rav,`Average ${Math.round(rav)}/100`]].map(([n,w,v,why])=>({n,w,v:Math.max(0,Math.min(100,Math.round(v))),why}));
+ let score=Math.round(comp.reduce((a,c)=>a+c.v*c.w/100,0)*10)/10;
+ const incomplete=!!S.endType;const g=incomplete?GRADES[GRADES.length-1]:GRADES.find(x=>score>=x[3]);
+ return{comp,score,g,incomplete};
 }
 function vEnd(){
- const e=ending();
- return `<div class="solo"><div class="win"><div class="who">${aimg(S.look,S.endType?'s':e.sc>=57?'h':'n','big')}<div><span class="tag">${esc(S.name)} · ${esc(ROLES[S.role].n)} · ${esc(S.co.n)}</span><h1 style="font-size:clamp(32px,6vw,50px)">${e.h}</h1></div></div>
- <p>${e.p}</p>
- <div class="big3"><div><b>${e.sc}</b>Final score</div><div><b>${S.lives}</b>Lives left</div><div><b>${S.done}</b>Tasks delivered</div><div><b>${S.missed}</b>Deadlines missed</div></div>
- <p>${e.bd.map(b=>`<span class="chip up">${b}</span>`).join('')||'<span class="chip">No badges this time</span>'}</p>
- <p class="mut" style="font-size:14px">Score = 40% reputation (${S.rep}) + 30% client satisfaction (${e.cav}) + 30% colleague relationships (${e.rav}).</p>
- <div class="row"><button class="btn t" data-act="copy">Copy my reflection</button><button class="btn p" data-act="new">Play again</button></div></div>
- ${vReport()}
+ const e=ending(),R=sipScore(),g=R.g,L=S.log,Gd=L.filter(l=>l.v==='good'),Ok=L.filter(l=>l.v==='ok'),Pr=L.filter(l=>l.v==='poor'),H=habits();
+ const endD=dateOf(Math.min(S.r,20)),sup=S.co.boss;
+ const item=(l,kind)=>`<li><b>Week ${l.w} · ${esc(l.ti)}</b><br><span class="you">You: ${esc(l.ch)}</span><br>${kind==='good'?'<b class="gd">Why it worked:</b> ':kind==='poor'?'<b class="bd">Why it hurt:</b> ':'<b>Trade-off:</b> '}${esc(l.l)}${kind!=='good'&&l.alt?`<br><b class="sg">Try instead:</b> ${esc(l.alt)}`:''}</li>`;
+ return `<div class="doc-wrap"><article class="doc" aria-label="Internship report">
+ <header class="doc-head"><div class="doc-org"><b>Temasek Polytechnic</b><span>School of Design · Diploma in Communication Design</span></div><div class="doc-ref">Ref: SIP-2027-${String(Math.abs([...S.name+S.co.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7))%100000).padStart(5,'0')}</div></header>
+ <h1 class="doc-title">Student Internship Programme (SIP)<br><span>Internship Report</span></h1>
+ <table class="doc-meta"><tbody>
+  <tr><th>Student</th><td>${esc(S.name)}</td><th>Role</th><td>${esc(ROLES[S.role].n)} intern</td></tr>
+  <tr><th>Company</th><td>${esc(S.co.n)}</td><th>Type</th><td>${esc(S.co.size)}, ${S.co.des?'design':'non-design'}</td></tr>
+  <tr><th>Supervisor</th><td>${esc(sup.n)}, ${esc(sup.t)}</td><th>Period</th><td>${dateOf(1)} to ${endD} (${R.incomplete?`ended in week ${S.r} of 20`:'20 weeks'})</td></tr>
+ </tbody></table>
+ <section class="doc-sec"><h2>1. Final assessment</h2>
+  <div class="doc-grade"><div class="gbox g-${g[0].replace('+','p')}"><span class="gl">${g[0]}</span><span class="gp">Grade point ${g[1].toFixed(1)}</span></div>
+  <div class="gtext"><p class="gdesc">${esc(g[2])}${R.incomplete?' · Internship not completed':''}</p><p class="gscore">Overall score <b>${R.score.toFixed(1)}</b> / 100</p>
+  <p>${R.incomplete?`The internship ended early in week ${S.r}, so the SIP is graded F regardless of the score.`:`Outcome: <b>${esc(e.h)}</b>. ${e.p}`}</p>
+  <p class="doc-badges">${e.bd.map(b=>`<span class="chip up">${b}</span>`).join('')||'<span class="chip">No commendations this time</span>'}</p></div></div>
+ </section>
+ <section class="doc-sec"><h2>2. Score breakdown</h2>
+  <table class="doc-tbl"><thead><tr><th>Component</th><th>Weight</th><th>Score</th><th>Weighted</th><th>Basis</th></tr></thead><tbody>
+  ${R.comp.map(c=>`<tr><td>${c.n}</td><td>${c.w}%</td><td><span class="dbar"><i style="width:${c.v}%"></i></span>${c.v}</td><td>${(c.v*c.w/100).toFixed(1)}</td><td class="mut">${c.why}</td></tr>`).join('')}
+  <tr class="tot"><td>Overall</td><td>100%</td><td></td><td>${R.score.toFixed(1)}</td><td>${g[0]} · ${esc(g[2])}</td></tr></tbody></table>
+ </section>
+ <section class="doc-sec"><h2>3. Work habits</h2>
+  <table class="doc-tbl hab"><thead><tr><th>Area</th><th>Rating</th><th>Comment</th></tr></thead><tbody>
+  ${H.map(h=>`<tr><td><b>${esc(h.t)}</b></td><td><span class="chip ${h.v==='good'?'up':h.v==='poor'?'dn':''}">${h.v==='good'?'Good':h.v==='poor'?'Needs work':'Okay'}</span></td><td>${esc(h.why)}${h.fix?`<br><b class="sg">Suggestion:</b> ${esc(h.fix)}`:''}</td></tr>`).join('')}</tbody></table>
+ </section>
+ <section class="doc-sec"><h2>4. Decisions</h2>
+  <div class="doc-dec"><div class="dk good"><b>${Gd.length}</b>Good calls</div><div class="dk"><b>${Ok.length}</b>Mixed</div><div class="dk poor"><b>${Pr.length}</b>Poor calls</div></div>
+  ${Gd.length?`<details class="more"><summary><span>Good calls (${Gd.length})</span><em>More details</em></summary><ul class="rep good">${Gd.map(l=>item(l,'good')).join('')}</ul></details>`:''}
+  ${Pr.length?`<details class="more"><summary><span>Poor calls (${Pr.length}), with what to try instead</span><em>More details</em></summary><ul class="rep poor">${Pr.map(l=>item(l,'poor')).join('')}</ul></details>`:''}
+  ${Ok.length?`<details class="more"><summary><span>Mixed decisions (${Ok.length})</span><em>More details</em></summary><ul class="rep">${Ok.map(l=>item(l,'ok')).join('')}</ul></details>`:''}
+ </section>
+ ${(S.notes||[]).length?`<section class="doc-sec"><h2>5. Wisdom kept</h2><p class="mut">Post-its saved from the office walls.</p><div class="pi-grid">${S.notes.map((k,i)=>`<div class="pi-sm" style="--pc:${PICOL[i%PICOL.length]};--r:${i%2?1:-1.5}deg"><p>${esc(WISDOM[k])}</p></div>`).join('')}</div></section>`:''}
+ <section class="doc-sec"><h2>${(S.notes||[]).length?6:5}. Grading scheme</h2>
+  <table class="doc-tbl gs"><thead><tr><th>Grade</th><th>Grade point</th><th>Description</th><th>Score</th></tr></thead><tbody>
+  ${GRADES.map(x=>`<tr class="${x===g?'on':''}"><td><b>${x[0]}</b></td><td>${x[1].toFixed(1)}</td><td>${esc(x[2])}</td><td>${esc(x[4])}</td></tr>`).join('')}</tbody></table>
+  <p class="mut doc-note">Z is awarded to up to the top 5% of a cohort. In this single-player game it stands for a score of 90 or above.</p>
+ </section>
+ <footer class="doc-sign"><div><span class="sigline">${esc(sup.n)}</span><small>${esc(sup.t)}, ${esc(S.co.n)} · Workplace supervisor</small></div><div><span class="sigline">${endD}</span><small>Date</small></div></footer>
+ <p class="doc-foot">© 2027 Temasek Polytechnic School of Design. Diploma in Communication Design · Generated by Survive Internship, Please. Companies and people are fictional.</p>
+ </article>
+ <div class="row doc-actions"><button class="btn t" data-act="copy">Copy my reflection</button><button class="btn g" onclick="window.print()">Print or save as PDF</button><button class="btn p" data-act="new">Play again</button></div></div>
  <div class="win" style="margin-top:14px"><details><summary>Every decision, in order (${S.log.length})</summary><ol class="log">${S.log.map(l=>`<li><b>Week ${l.w}: ${esc(l.ti)}</b> <span class="chip ${l.v==='good'?'up':l.v==='poor'?'dn':''}">${l.v==='good'?'Good call':l.v==='poor'?'Could do better':'Mixed'}</span><br>${esc(l.ch)}<br><span class="mut">${esc(l.l)}</span></li>`).join('')}</ol></details>
  <details><summary>Show reflection as text</summary><textarea readonly>${esc(logText())}</textarea></details>
  <details><summary>Discussion questions for class</summary><ul><li>Which decision cost you the most? What would you do differently?</li><li>When did you lose HP and when did you lose MP? Which was harder to recover, and why?</li><li>How did your company type (micro-SME, SME, large enterprise, MNC, design or non-design) change what you faced?</li><li>Which co-worker stereotype felt most real? How would you work with them?</li><li>Compare endings with a classmate. Which different choices led there?</li></ul></details></div><p class="credit">© 2027 Temasek Polytechnic School of Design. Diploma in Communication Design</p></div>`;
 }
-
 function vToday(){
  const d=S.day,q=S.quest&&QD(S.quest.id),st=q&&q.steps[S.quest.step];
  const li=(done,t)=>`<li class="${done?'ok':''}">${done?'✓':'○'} ${t}</li>`;
@@ -3597,13 +3685,17 @@ function vPhone(it){
  const below=x.pick>=0?`<div class="win ph-after">${x.d&&x.d.length?`<div>${chips(x.d)}</div>`:''}${x.stress?stressBox(x.stress):''}${x.quest&&x.quest.res==='win'?`<div class="lesson" style="border-color:var(--hp)"><b style="color:var(--hp)">Quest complete!</b>+1 life. <span class="hearts">${[...Array(S.lives)].map(()=>heart(1)).join('')}</span></div>`:x.quest&&x.quest.res==='fail'?`<div class="lesson"><b style="color:var(--hp)">Quest failed</b>No extra life this time.</div>`:''}<div class="lesson"><b>Career lesson</b>${x.l}</div><button class="btn" data-act="next">Put phone away</button></div>`:'';
  return shell(chat,below);
 }
+
+function spkHead(id,ex,ctx){const me=id==='me'||!id;const img=me?aimg(S.look,ex||'n','spkp'):face(id,ex||'n','spkp');const name=me?(S.name||'You'):nm(id),role=me?'You':title(id);
+ return `<div class="who spk">${img}<div><span class="spkn">${esc(name)}</span><span class="spkr">${esc(role)}</span>${ctx?`<span class="tag">${ctx}</span>`:''}</div></div>`}
+const youBub=t=>`<div class="bub you"><span class="bwho">${aimg(S.look,'n','xs')}<b>${esc(S.name||'You')}</b></span>${t}</div>`;
 function vSheetItem(q){
  if(q.t==='pi')return vPostit(q);
  if(q.t==='pilist')return vPiList();
  if(q.t==='vend')return vVend(q);
  if(q.t==='plan')return vPlan()+'';
  if(q.t==='msg')return `<h2>${esc(q.h)}</h2>${esc(q.p).split('\n\n').map(p=>`<p>${p}</p>`).join('')}${q.d?`<div>${chips(q.d)}</div>`:''}<div class="row" style="margin-top:12px"><button class="btn" data-act="next">OK</button></div>`;
- if(q.t==='chat'){const id=q.who;return `<div class="who">${face(id,relEx(S.rel[id]))}<div><span class="tag">${esc(title(id))} · ${esc(id==='cd'?'The Show Stopper':NPC[id].k)}</span><h2>${esc(nm(id))}</h2></div></div><div class="bub">“${esc(q.line)}”</div>${NPC[id]&&NPC[id].p?`<p class="mut" style="font-size:14px">${esc(NPC[id].p)} <b>Style:</b> ${esc(NPC[id].st)}.</p>`:''}${q.d.length?`<div>${chips(q.d)}</div><p class="mut" style="font-size:14px">A quick chat builds the relationship (once per person per day).</p>`:'<p class="mut" style="font-size:14px">You already chatted today.</p>'}<div class="row" style="margin-top:10px"><button class="btn" data-act="next">Bye</button></div>`}
+ if(q.t==='chat'){const id=q.who;return `${spkHead(id,relEx(S.rel[id]),esc(id==='cd'?'The Show Stopper':NPC[id].k))}<div class="bub">“${esc(q.line)}”</div>${NPC[id]&&NPC[id].p?`<p class="mut" style="font-size:14px">${esc(NPC[id].p)} <b>Style:</b> ${esc(NPC[id].st)}.</p>`:''}${q.d.length?`<div>${chips(q.d)}</div><p class="mut" style="font-size:14px">A quick chat builds the relationship (once per person per day).</p>`:'<p class="mut" style="font-size:14px">You already chatted today.</p>'}<div class="row" style="margin-top:10px"><button class="btn" data-act="next">Bye</button></div>`}
  if(q.t==='board'){
   const qq=S.quest&&QD(S.quest.id);
   return `<h2>Side quest board</h2><p>Side quests appear as a yellow <b>?</b> above a colleague. Finish one to earn <b>+1 life</b> (max ${MAXL}). You can only have one at a time. Taking a new one means abandoning the old one: <b>−10 MP, −3 rep</b>, and the old quest-giver is disappointed.</p>
@@ -3612,7 +3704,7 @@ function vSheetItem(q){
  }
  if(q.t==='qo'){
   const qq=QD(S.day.offer),g=qq.giver,old=S.quest&&QD(S.quest.id);
-  return `<div class="who">${face(g,'n')}<div><span class="tag">Side quest offer · reward +1 life</span><h2>${esc(qq.n)}</h2></div></div><div class="bub">${T(qq.offer)}</div>
+  return `${spkHead(g,'n','Side quest offer · reward +1 life')}<h2>${esc(qq.n)}</h2><div class="bub">${T(qq.offer)}</div>
   <p class="mut" style="font-size:14px">${qq.steps.length} step${qq.steps.length>1?'s':''} · finish by week ${S.r+qq.days}. Not every quest-giver means well. How you handle it decides whether you win the life.</p>
   ${old?`<button class="btn p" data-act="qacc" data-swap="1">Abandon “${esc(old.n)}” and accept (−10 MP, −3 rep)</button>`:`<button class="btn p" data-act="qacc">Accept</button>`}
   <button class="btn g" data-act="qno">Not now</button>`;
@@ -3620,7 +3712,7 @@ function vSheetItem(q){
  if(q.t==='qs'){
   const qq=QD(q.qid||S.quest.id),st=qq.steps[q.si!=null?q.si:S.quest.step],who=st.at;
   const pic=NIDS.includes(who)?face(who,q.pick<0?'n':q.res==='fail'?'s':'h'):aimg(S.look,q.pick<0?'n':q.res==='fail'?'s':'h');
-  const head=`<div class="who">${pic}<div><span class="tag">Side quest · ${esc(qq.n)} · step ${(q.si!=null?q.si:S.quest.step)+1}/${qq.steps.length}</span><h2>${esc(qq.n)}</h2></div></div><p>${T(st.tx)}</p>`;
+  const head=`${spkHead(NIDS.includes(who)?who:'me',q.pick<0?'n':q.res==='fail'?'s':'h',`Side quest · step ${(q.si!=null?q.si:S.quest.step)+1}/${qq.steps.length}`)}<h2>${esc(qq.n)}</h2><p>${T(st.tx)}</p>`;
   if(q.pick<0)return head+st.ch.map((c,i)=>`<button class="opt" data-act="qch" data-i="${i}">${T(c.t)}</button>`).join('');
   const c=st.ch[q.pick];
   const banner=q.res==='win'?`<div class="lesson" style="border-color:var(--hp)"><b style="color:var(--hp)">Quest complete!</b>+1 life${S.lives>=MAXL&&q.capped?' (already at max, so +10 rep instead)':''}. <span class="hearts">${[...Array(S.lives)].map(()=>heart(1)).join('')}</span></div>`:q.res==='fail'?`<div class="lesson" style="border-color:var(--hp)"><b style="color:var(--hp)">Quest failed</b>No extra life this time.</div>`:`<p class="tip">Next: ${T(qq.steps[q.si+1].hint)}${qq.steps[q.si+1].after?' (from tomorrow)':''}.</p>`;
