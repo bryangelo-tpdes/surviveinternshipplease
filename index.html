@@ -1504,6 +1504,7 @@ const EVE=[
  {k:'pikpok',kind:'late',n:'Catch up on micro-dramas and videos on PikPok',d:'The CEO fell in love with the cleaner. Again. 1.30am.',fx:{hp:-14,mp:-10}},
  {k:'journal',kind:'ok',n:'Work on my monthly journal submission',d:'Future you, and your TP supervisor, say thank you.',fx:{k:1,mp:-2}},
  {k:'work',kind:'late',n:'Carry on working on outstanding work tasks',d:'Two more hours on your most urgent task. Counts as overtime.',fx:{hp:-12,mp:-8},work:2},
+ {k:'cycle',kind:'late',n:'Night cycling with my mates till 6am',d:'East Coast to Marina Barrage and back. Sunrise selfie, zero sleep.',fx:{mp:16,hp:-26},sdx:1},
  {k:'draw',kind:'late',n:'Practise illustrating on my iPad till 3am',d:'Your linework is improving. Your eye bags too.',fx:{k:2,mp:6,hp:-20}}
 ];
 const EVK2=EVE.map(e=>e.k);
@@ -3033,7 +3034,7 @@ function vItem(q){
 }
 function vEvening(){
  return `<div class="win"><span class="tag">${dateOf(S.r)} · 7.30pm · ${EVS[evKind()].n}</span><h2>How do you spend tonight?</h2><p class="mut">Sleep restores some HP and MP overnight. What you do tonight adds to it, or takes away.</p>
- <div class="evopts">${evOpts().map(e=>`<button class="opt evo ${e.kind}" data-act="eve" data-k="${e.k}"><b>${esc(e.n)}</b><small>${esc(e.d)}</small><span class="evk">${e.kind==='rest'?'😴 Early night · clears sleep debt':e.kind==='late'?'🌙 Late night · adds sleep debt':'⏰ Home by 11pm'}</span></button>`).join('')}</div></div>`;
+ <div class="evopts">${evOpts().map(e=>`<button class="opt evo ${e.kind}" data-act="eve" data-k="${e.k}"><b>${esc(e.n)}</b><small>${esc(e.d)}</small><span class="evk">${e.kind==='rest'?'😴 Early night · clears sleep debt':e.kind==='late'?(e.sdx?'🌅 All-nighter · adds double sleep debt':'🌙 Late night · adds sleep debt'):'⏰ Home by 11pm'}</span></button>`).join('')}</div></div>`;
 }
 function ending(){
  const cav=avg(Object.values(S.cl)),rav=avg(Object.values(S.rel)),sc=Math.round(S.rep*.4+cav*.3+rav*.3);
@@ -3320,7 +3321,7 @@ function act(a,d){
    if(e.kind==='rest')S.hab.evRest=(S.hab.evRest||0)+1;else if(e.kind==='late')S.hab.evLate=(S.hab.evLate||0)+1;
    apply(typeof e.fx==='function'?e.fx(S):e.fx);
    if(e.work){const t=[...S.tasks].sort((a,b)=>a.due-b.due).find(t=>t.p<t.need);if(t)t.p=Math.min(t.need,t.p+e.work);S.hab.ot=(S.hab.ot||0)+e.work}
-   const sd=e.kind==='rest'?0:e.kind==='late'?(S.sdebt||0)+1:Math.max(0,(S.sdebt||0)-1);S.sdebt=sd;S.evOpts=null;
+   const sd=e.kind==='rest'?0:e.kind==='late'?(S.sdebt||0)+1+(e.sdx||0):Math.max(0,(S.sdebt||0)-1);S.sdebt=sd;S.evOpts=null;
    if(!sd)apply({hp:10,mp:3});else apply({hp:-6*sd,mp:-9*sd});const x=burn();if(x===2)break;if(x===1){S.queue=[{t:'burn'}];S.after='newday';S.phase='queue'}else{newDay();toast(S.sdebt?`Morning. Sleep debt ×${S.sdebt}: HP −${6*S.sdebt}, MP −${9*S.sdebt}. No overnight recovery.`:'Morning. Week '+S.r+' begins.')}scrollAct=1;break}
   case 'buy':{const q=S.sheetQ[0],it=VEND[+d.i];if(!q||q.t!=='vend'||!it)return;const dd=S.day;if((dd.vend||0)>=VMAX||S.money<it.p)return;
    dd.vend=(dd.vend||0)+1;S.snacks=(S.snacks||0)+it.p;const b=snap();apply({...it.fx,m:-it.p});q.d=diff(b,snap());
